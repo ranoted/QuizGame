@@ -1,0 +1,706 @@
+[
+  {
+    "id": "gen2_001",
+    "topic": "Historia",
+    "subtopic": "Edad Media",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿En qué año cayó Constantinopla en manos del Imperio otomano?",
+    "options": [
+      "1389",
+      "1453",
+      "1492",
+      "1517"
+    ],
+    "correct": 1,
+    "explanation": "Mehmed II conquistó Constantinopla en 1453, lo que puso fin al Imperio bizantino."
+  },
+  {
+    "id": "gen2_002",
+    "topic": "Historia",
+    "subtopic": "Siglo XIX",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué emperador francés fue derrotado en la batalla de Waterloo, en 1815?",
+    "options": [
+      "Luis XVI",
+      "Napoleón Bonaparte",
+      "Carlomagno",
+      "Napoleón III"
+    ],
+    "correct": 1,
+    "explanation": "Napoleón Bonaparte fue derrotado en Waterloo por los ejércitos británico y prusiano."
+  },
+  {
+    "id": "gen2_003",
+    "topic": "Historia",
+    "subtopic": "Siglo XX",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué tratado puso fin a la Primera Guerra Mundial con Alemania en 1919?",
+    "options": [
+      "Tratado de Utrecht",
+      "Tratado de Versalles",
+      "Tratado de Tordesillas",
+      "Paz de Westfalia"
+    ],
+    "correct": 1,
+    "explanation": "El Tratado de Versalles se firmó el 28 de junio de 1919."
+  },
+  {
+    "id": "gen2_004",
+    "topic": "Historia",
+    "subtopic": "Antigüedad",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Qué civilización inventó la escritura cuneiforme?",
+    "options": [
+      "Egipcia",
+      "Fenicia",
+      "Persa",
+      "Sumeria"
+    ],
+    "correct": 3,
+    "explanation": "Los sumerios, en Mesopotamia, desarrollaron la escritura cuneiforme hacia el año 3200 a. C."
+  },
+  {
+    "id": "gen2_005",
+    "topic": "Historia",
+    "subtopic": "Siglo XVIII",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿En qué año comenzó la Revolución Francesa?",
+    "options": [
+      "1776",
+      "1789",
+      "1799",
+      "1804"
+    ],
+    "correct": 1,
+    "explanation": "La Revolución Francesa comenzó en 1789 con la toma de la Bastilla."
+  },
+  {
+    "id": "gen2_006",
+    "topic": "Historia",
+    "subtopic": "Civilizaciones",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué imperio gobernaba Moctezuma II cuando llegó Hernán Cortés?",
+    "options": [
+      "Inca",
+      "Maya",
+      "Azteca",
+      "Olmeca"
+    ],
+    "correct": 2,
+    "explanation": "Moctezuma II era el tlatoani del Imperio azteca cuando Cortés llegó a Tenochtitlan en 1519."
+  },
+  {
+    "id": "gen2_007",
+    "topic": "Historia",
+    "subtopic": "Asia",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Qué dinastía china construyó la mayor parte de la Gran Muralla que se conserva hoy?",
+    "options": [
+      "Han",
+      "Tang",
+      "Ming",
+      "Qing"
+    ],
+    "correct": 2,
+    "explanation": "La dinastía Ming reconstruyó y amplió la muralla entre los siglos XIV y XVII."
+  },
+  {
+    "id": "gen2_008",
+    "topic": "Historia",
+    "subtopic": "Siglo XIX",
+    "type": "multiple_choice",
+    "difficulty": "experto",
+    "question": "¿Cómo se llama la batalla de 1805 en la que Napoleón venció a Austria y Rusia, conocida como la «batalla de los tres emperadores»?",
+    "options": [
+      "Trafalgar",
+      "Austerlitz",
+      "Jena",
+      "Borodinó"
+    ],
+    "correct": 1,
+    "explanation": "En Austerlitz, Napoleón derrotó a los emperadores Francisco II de Austria y Alejandro I de Rusia."
+  },
+  {
+    "id": "gen2_009",
+    "topic": "Historia",
+    "subtopic": "Edad Moderna",
+    "type": "multiple_choice",
+    "difficulty": "experto",
+    "question": "¿En qué año se firmó la Paz de Westfalia, que puso fin a la Guerra de los Treinta Años?",
+    "options": [
+      "1618",
+      "1648",
+      "1688",
+      "1714"
+    ],
+    "correct": 1,
+    "explanation": "La Paz de Westfalia se firmó en 1648 y reorganizó el mapa político de Europa."
+  },
+  {
+    "id": "gen2_010",
+    "topic": "Geografía",
+    "subtopic": "Países",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es el país más grande del mundo por superficie?",
+    "options": [
+      "Canadá",
+      "China",
+      "Rusia",
+      "Estados Unidos"
+    ],
+    "correct": 2,
+    "explanation": "Rusia ocupa más de 17 millones de kilómetros cuadrados."
+  },
+  {
+    "id": "gen2_011",
+    "topic": "Geografía",
+    "subtopic": "Capitales",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es la capital de Canadá?",
+    "options": [
+      "Toronto",
+      "Ottawa",
+      "Montreal",
+      "Vancouver"
+    ],
+    "correct": 1,
+    "explanation": "Ottawa es la capital, aunque Toronto es la ciudad más grande."
+  },
+  {
+    "id": "gen2_012",
+    "topic": "Geografía",
+    "subtopic": "Desiertos",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿En qué continente se encuentra el desierto del Gobi?",
+    "options": [
+      "África",
+      "Asia",
+      "Europa",
+      "Oceanía"
+    ],
+    "correct": 1,
+    "explanation": "El Gobi se extiende por el sur de Mongolia y el norte de China, en Asia."
+  },
+  {
+    "id": "gen2_013",
+    "topic": "Geografía",
+    "subtopic": "Montañas",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es la montaña más alta del mundo sobre el nivel del mar?",
+    "options": [
+      "K2",
+      "Kilimanjaro",
+      "Aconcagua",
+      "Everest"
+    ],
+    "correct": 3,
+    "explanation": "El Everest, en el Himalaya, mide unos 8.849 metros."
+  },
+  {
+    "id": "gen2_014",
+    "topic": "Geografía",
+    "subtopic": "Mares y estrechos",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Qué estrecho separa España de Marruecos?",
+    "options": [
+      "Bósforo",
+      "Gibraltar",
+      "Magallanes",
+      "Ormuz"
+    ],
+    "correct": 1,
+    "explanation": "El estrecho de Gibraltar une el Mediterráneo con el Atlántico."
+  },
+  {
+    "id": "gen2_015",
+    "topic": "Geografía",
+    "subtopic": "Lagos",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuál es el lago más profundo del mundo?",
+    "options": [
+      "Titicaca",
+      "Superior",
+      "Baikal",
+      "Tanganica"
+    ],
+    "correct": 2,
+    "explanation": "El lago Baikal, en Rusia, supera los 1.600 metros de profundidad."
+  },
+  {
+    "id": "gen2_016",
+    "topic": "Geografía",
+    "subtopic": "Capitales",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuál es la capital de Turquía?",
+    "options": [
+      "Estambul",
+      "Esmirna",
+      "Bursa",
+      "Ankara"
+    ],
+    "correct": 3,
+    "explanation": "Ankara es la capital desde 1923; Estambul es la ciudad más poblada."
+  },
+  {
+    "id": "gen2_017",
+    "topic": "Geografía",
+    "subtopic": "Países",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Qué país ocupa por sí solo todo un continente?",
+    "options": [
+      "Brasil",
+      "Australia",
+      "Canadá",
+      "Rusia"
+    ],
+    "correct": 1,
+    "explanation": "Australia es el único país que ocupa por completo un continente."
+  },
+  {
+    "id": "gen2_018",
+    "topic": "Geografía",
+    "subtopic": "Ríos",
+    "type": "multiple_choice",
+    "difficulty": "experto",
+    "question": "¿Qué río atraviesa más países que ningún otro en el mundo?",
+    "options": [
+      "Rin",
+      "Volga",
+      "Danubio",
+      "Elba"
+    ],
+    "correct": 2,
+    "explanation": "El Danubio atraviesa diez países, desde Alemania hasta Ucrania."
+  },
+  {
+    "id": "gen2_019",
+    "topic": "Ciencias",
+    "subtopic": "Astronomía",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es el planeta más grande del sistema solar?",
+    "options": [
+      "Saturno",
+      "Júpiter",
+      "Neptuno",
+      "Urano"
+    ],
+    "correct": 1,
+    "explanation": "Júpiter es tan grande que cabrían más de mil Tierras dentro de él."
+  },
+  {
+    "id": "gen2_020",
+    "topic": "Ciencias",
+    "subtopic": "Cuerpo humano",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es el hueso más largo del cuerpo humano?",
+    "options": [
+      "Húmero",
+      "Tibia",
+      "Fémur",
+      "Radio"
+    ],
+    "correct": 2,
+    "explanation": "El fémur, en el muslo, es el hueso más largo y resistente."
+  },
+  {
+    "id": "gen2_021",
+    "topic": "Ciencias",
+    "subtopic": "Química",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es el símbolo químico del sodio?",
+    "options": [
+      "So",
+      "Na",
+      "Sd",
+      "S"
+    ],
+    "correct": 1,
+    "explanation": "Na viene del latín natrium."
+  },
+  {
+    "id": "gen2_022",
+    "topic": "Ciencias",
+    "subtopic": "Biología",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué gas absorben las plantas del aire para hacer la fotosíntesis?",
+    "options": [
+      "Oxígeno",
+      "Nitrógeno",
+      "Dióxido de carbono",
+      "Hidrógeno"
+    ],
+    "correct": 2,
+    "explanation": "Las plantas toman dióxido de carbono y liberan oxígeno."
+  },
+  {
+    "id": "gen2_023",
+    "topic": "Ciencias",
+    "subtopic": "Biología",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuántos cromosomas tiene una célula humana normal?",
+    "options": [
+      "23",
+      "44",
+      "46",
+      "48"
+    ],
+    "correct": 2,
+    "explanation": "Las células humanas tienen 46 cromosomas, en 23 pares."
+  },
+  {
+    "id": "gen2_024",
+    "topic": "Ciencias",
+    "subtopic": "Física",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuál es la velocidad aproximada de la luz en el vacío?",
+    "options": [
+      "30.000 km/s",
+      "150.000 km/s",
+      "300.000 km/s",
+      "1.000.000 km/s"
+    ],
+    "correct": 2,
+    "explanation": "La luz viaja a casi 300.000 kilómetros por segundo."
+  },
+  {
+    "id": "gen2_025",
+    "topic": "Ciencias",
+    "subtopic": "Química",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuál es el pH del agua pura a 25 °C?",
+    "options": [
+      "5",
+      "7",
+      "9",
+      "14"
+    ],
+    "correct": 1,
+    "explanation": "Un pH de 7 es neutro: ni ácido ni básico."
+  },
+  {
+    "id": "gen2_026",
+    "topic": "Ciencias",
+    "subtopic": "Biología",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cómo se llama el proceso por el que una célula se divide en dos células hijas idénticas?",
+    "options": [
+      "Meiosis",
+      "Mitosis",
+      "Ósmosis",
+      "Fotólisis"
+    ],
+    "correct": 1,
+    "explanation": "En la mitosis la célula copia su material genético y se divide en dos idénticas."
+  },
+  {
+    "id": "gen2_027",
+    "topic": "Ciencias",
+    "subtopic": "Química",
+    "type": "multiple_choice",
+    "difficulty": "experto",
+    "question": "¿Qué elemento químico tiene número atómico 26?",
+    "options": [
+      "Cobalto",
+      "Níquel",
+      "Cobre",
+      "Hierro"
+    ],
+    "correct": 3,
+    "explanation": "El hierro (Fe) tiene 26 protones en su núcleo."
+  },
+  {
+    "id": "gen2_028",
+    "topic": "Tecnología",
+    "subtopic": "Hardware",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué significan las siglas USB?",
+    "options": [
+      "Universal Serial Bus",
+      "United System Board",
+      "Universal Storage Block",
+      "User Serial Backup"
+    ],
+    "correct": 0,
+    "explanation": "USB significa Universal Serial Bus."
+  },
+  {
+    "id": "gen2_029",
+    "topic": "Tecnología",
+    "subtopic": "Programación",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué lenguaje de programación creó Guido van Rossum?",
+    "options": [
+      "Java",
+      "Ruby",
+      "Python",
+      "C++"
+    ],
+    "correct": 2,
+    "explanation": "Guido van Rossum creó Python a finales de los años ochenta."
+  },
+  {
+    "id": "gen2_030",
+    "topic": "Tecnología",
+    "subtopic": "Software",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Quién creó el núcleo del sistema operativo Linux?",
+    "options": [
+      "Richard Stallman",
+      "Dennis Ritchie",
+      "Bill Gates",
+      "Linus Torvalds"
+    ],
+    "correct": 3,
+    "explanation": "Linus Torvalds publicó la primera versión del núcleo Linux en 1991."
+  },
+  {
+    "id": "gen2_031",
+    "topic": "Tecnología",
+    "subtopic": "Internet",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué significan las siglas HTTP?",
+    "options": [
+      "HyperText Transfer Protocol",
+      "High Transfer Text Process",
+      "Hyper Terminal Tool Protocol",
+      "Home Tool Transfer Page"
+    ],
+    "correct": 0,
+    "explanation": "HTTP es el protocolo de transferencia de hipertexto con el que funciona la web."
+  },
+  {
+    "id": "gen2_032",
+    "topic": "Tecnología",
+    "subtopic": "Fundamentos",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuántos bits tiene un byte?",
+    "options": [
+      "4",
+      "8",
+      "16",
+      "32"
+    ],
+    "correct": 1,
+    "explanation": "Un byte equivale a ocho bits."
+  },
+  {
+    "id": "gen2_033",
+    "topic": "Tecnología",
+    "subtopic": "Hardware",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cómo se llama la memoria de un computador que pierde su contenido al apagarse?",
+    "options": [
+      "ROM",
+      "SSD",
+      "RAM",
+      "BIOS"
+    ],
+    "correct": 2,
+    "explanation": "La memoria RAM es volátil: se borra cuando se corta la energía."
+  },
+  {
+    "id": "gen2_034",
+    "topic": "Tecnología",
+    "subtopic": "Redes",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Qué protocolo asigna direcciones IP automáticamente en una red?",
+    "options": [
+      "DNS",
+      "DHCP",
+      "FTP",
+      "SMTP"
+    ],
+    "correct": 1,
+    "explanation": "DHCP entrega direcciones IP a los dispositivos que se conectan a la red."
+  },
+  {
+    "id": "gen2_035",
+    "topic": "Tecnología",
+    "subtopic": "Historia",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿En qué año se lanzó el primer iPhone?",
+    "options": [
+      "2005",
+      "2007",
+      "2009",
+      "2010"
+    ],
+    "correct": 1,
+    "explanation": "Apple lanzó el primer iPhone en junio de 2007."
+  },
+  {
+    "id": "gen2_036",
+    "topic": "Tecnología",
+    "subtopic": "Programación",
+    "type": "multiple_choice",
+    "difficulty": "experto",
+    "question": "¿Cuál es la complejidad temporal de la búsqueda binaria?",
+    "options": [
+      "O(n)",
+      "O(n²)",
+      "O(1)",
+      "O(log n)"
+    ],
+    "correct": 3,
+    "explanation": "La búsqueda binaria descarta la mitad de los datos en cada paso, por eso es O(log n)."
+  },
+  {
+    "id": "gen2_037",
+    "topic": "Cultura General",
+    "subtopic": "Arte",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Quién pintó «La noche estrellada»?",
+    "options": [
+      "Claude Monet",
+      "Vincent van Gogh",
+      "Salvador Dalí",
+      "Rembrandt"
+    ],
+    "correct": 1,
+    "explanation": "Vincent van Gogh la pintó en 1889."
+  },
+  {
+    "id": "gen2_038",
+    "topic": "Cultura General",
+    "subtopic": "Idiomas",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es el idioma oficial de Brasil?",
+    "options": [
+      "Español",
+      "Inglés",
+      "Portugués",
+      "Francés"
+    ],
+    "correct": 2,
+    "explanation": "En Brasil se habla portugués."
+  },
+  {
+    "id": "gen2_039",
+    "topic": "Cultura General",
+    "subtopic": "Música",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué instrumento tocaba principalmente Ludwig van Beethoven?",
+    "options": [
+      "Violín",
+      "Flauta",
+      "Guitarra",
+      "Piano"
+    ],
+    "correct": 3,
+    "explanation": "Beethoven fue un gran pianista además de compositor."
+  },
+  {
+    "id": "gen2_040",
+    "topic": "Cultura General",
+    "subtopic": "Deportes",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿En qué país se originaron los Juegos Olímpicos de la antigüedad?",
+    "options": [
+      "Egipto",
+      "Grecia",
+      "Roma",
+      "Persia"
+    ],
+    "correct": 1,
+    "explanation": "Los Juegos Olímpicos antiguos nacieron en Olimpia, Grecia."
+  },
+  {
+    "id": "gen2_041",
+    "topic": "Cultura General",
+    "subtopic": "Literatura",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Quién escribió «Cien años de soledad»?",
+    "options": [
+      "Mario Vargas Llosa",
+      "Julio Cortázar",
+      "Gabriel García Márquez",
+      "Isabel Allende"
+    ],
+    "correct": 2,
+    "explanation": "Gabriel García Márquez publicó la novela en 1967."
+  },
+  {
+    "id": "gen2_042",
+    "topic": "Cultura General",
+    "subtopic": "Deportes",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Qué selección ganó la primera Copa Mundial de Fútbol, en 1930?",
+    "options": [
+      "Brasil",
+      "Argentina",
+      "Italia",
+      "Uruguay"
+    ],
+    "correct": 3,
+    "explanation": "Uruguay fue el anfitrión y campeón de la primera Copa del Mundo."
+  },
+  {
+    "id": "gen2_043",
+    "topic": "Cultura General",
+    "subtopic": "Arte",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cómo se llama el cuadro de Picasso que representa el bombardeo de una ciudad vasca?",
+    "options": [
+      "Las señoritas de Aviñón",
+      "Guernica",
+      "El grito",
+      "La vida"
+    ],
+    "correct": 1,
+    "explanation": "Guernica (1937) denuncia el bombardeo de la ciudad vasca de Gernika."
+  },
+  {
+    "id": "gen2_044",
+    "topic": "Cultura General",
+    "subtopic": "Literatura",
+    "type": "multiple_choice",
+    "difficulty": "experto",
+    "question": "¿Quién escribió «Crimen y castigo»?",
+    "options": [
+      "Tolstói",
+      "Chéjov",
+      "Pushkin",
+      "Dostoyevski"
+    ],
+    "correct": 3,
+    "explanation": "Fiódor Dostoyevski publicó la novela en 1866."
+  }
+]

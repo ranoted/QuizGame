@@ -1,0 +1,227 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/question_editor.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Themes/main_theme.tres" id="2_theme"]
+
+[node name="QuestionEditor" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0941176, 0.12549, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Row" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LeftPanel" type="PanelContainer" parent="Margin/Row"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+
+[node name="LeftBox" type="VBoxContainer" parent="Margin/Row/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ListTitle" type="Label" parent="Margin/Row/LeftPanel/LeftBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Mis preguntas"
+
+[node name="CountLabel" type="Label" parent="Margin/Row/LeftPanel/LeftBox"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0 preguntas"
+
+[node name="FilterRow" type="HBoxContainer" parent="Margin/Row/LeftPanel/LeftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="QuestionList" type="Tree" parent="Margin/Row/LeftPanel/LeftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+hide_root = true
+scroll_horizontal_enabled = false
+
+[node name="NewButton" type="Button" parent="Margin/Row/LeftPanel/LeftBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "+ Nueva pregunta"
+
+[node name="OfficialNote" type="Label" parent="Margin/Row/LeftPanel/LeftBox"]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Pulsa un tema para ver sus preguntas. [O] = oficial, [O*] = oficial con tu versión: al editarla se guarda tu copia y la original no se borra."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Margin/Row/LeftPanel/LeftBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "← Menú"
+
+[node name="RightPanel" type="PanelContainer" parent="Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightBox" type="VBoxContainer" parent="Margin/Row/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Row/RightPanel/RightBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="FormBox" type="VBoxContainer" parent="Margin/Row/RightPanel/RightBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="FormTitle" type="Label" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Nueva pregunta"
+
+[node name="TopicLabel" type="Label" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Tema"
+
+[node name="TopicEdit" type="LineEdit" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+placeholder_text = "Ej.: Mi clase de Biología"
+max_length = 30
+
+[node name="TopicChips" type="HFlowContainer" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="TypeLabel" type="Label" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Tipo de pregunta"
+
+[node name="TypeRow" type="HBoxContainer" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DifficultyLabel" type="Label" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Dificultad"
+
+[node name="DifficultyRow" type="HBoxContainer" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StatementLabel" type="Label" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Enunciado"
+
+[node name="StatementEdit" type="TextEdit" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+placeholder_text = "Escribe la pregunta aquí"
+wrap_mode = 1
+
+[node name="AnswersLabel" type="Label" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Respuestas (pulsa la letra o el botón de la correcta)"
+
+[node name="OptionsBox" type="VBoxContainer" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TfRow" type="HBoxContainer" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ExplanationLabel" type="Label" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Explicación (opcional, se muestra tras responder)"
+
+[node name="ExplanationEdit" type="TextEdit" parent="Margin/Row/RightPanel/RightBox/Scroll/FormBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+placeholder_text = "Por qué esa es la respuesta correcta"
+wrap_mode = 1
+
+[node name="StatusLabel" type="Label" parent="Margin/Row/RightPanel/RightBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="ActionsRow" type="HBoxContainer" parent="Margin/Row/RightPanel/RightBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SaveButton" type="Button" parent="Margin/Row/RightPanel/RightBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Guardar pregunta"
+
+[node name="DeleteButton" type="Button" parent="Margin/Row/RightPanel/RightBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 64)
+layout_mode = 2
+text = "Eliminar"

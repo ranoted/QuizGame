@@ -1,0 +1,105 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/results.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Themes/main_theme.tres" id="2_theme"]
+
+[node name="Results" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0941176, 0.12549, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "¡Partida terminada!"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+modulate = Color(0.258824, 0.647059, 0.960784, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 120
+text = "0 / 0"
+horizontal_alignment = 1
+
+[node name="PercentLabel" type="Label" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0 % de aciertos"
+horizontal_alignment = 1
+
+[node name="StreakLabel" type="Label" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Mejor racha: 0"
+horizontal_alignment = 1
+
+[node name="TeamsBox" type="VBoxContainer" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MessageLabel" type="Label" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "¡Muy bien!"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/Content"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Jugar de nuevo"
+
+[node name="SetupButton" type="Button" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Cambiar configuración"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Menú principal"

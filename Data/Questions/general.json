@@ -1,0 +1,249 @@
+[
+  {
+	"id": "gen_001",
+	"topic": "Historia",
+	"subtopic": "Descubrimientos",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿En qué año llegó Cristóbal Colón a América por primera vez?",
+	"options": ["1453", "1492", "1519", "1776"],
+	"correct": 1,
+	"explanation": "Colón llegó a las Antillas el 12 de octubre de 1492, en su primer viaje financiado por la Corona de Castilla."
+  },
+  {
+	"id": "gen_002",
+	"topic": "Historia",
+	"subtopic": "Estados Unidos",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿Quién fue el primer presidente de los Estados Unidos?",
+	"options": ["Thomas Jefferson", "George Washington", "Abraham Lincoln", "John Adams"],
+	"correct": 1,
+	"explanation": "George Washington gobernó de 1789 a 1797."
+  },
+  {
+	"id": "gen_003",
+	"topic": "Historia",
+	"subtopic": "Siglo XX",
+	"type": "true_false",
+	"difficulty": "facil",
+	"question": "La Segunda Guerra Mundial terminó en el año 1945.",
+	"options": ["Verdadero", "Falso"],
+	"correct": 0,
+	"explanation": "La guerra terminó en 1945: en mayo en Europa y en septiembre, tras la rendición de Japón."
+  },
+  {
+	"id": "gen_004",
+	"topic": "Historia",
+	"subtopic": "Civilizaciones",
+	"type": "multiple_choice",
+	"difficulty": "media",
+	"question": "¿Qué civilización construyó la ciudad de Machu Picchu?",
+	"options": ["Maya", "Azteca", "Inca", "Olmeca"],
+	"correct": 2,
+	"explanation": "Machu Picchu fue construida por los incas en el siglo XV, en los Andes del actual Perú."
+  },
+  {
+	"id": "gen_005",
+	"topic": "Historia",
+	"subtopic": "Siglo XX",
+	"type": "multiple_choice",
+	"difficulty": "media",
+	"question": "¿En qué año cayó el Muro de Berlín?",
+	"options": ["1985", "1989", "1991", "1993"],
+	"correct": 1,
+	"explanation": "El muro cayó el 9 de noviembre de 1989."
+  },
+  {
+	"id": "gen_006",
+	"topic": "Geografía",
+	"subtopic": "Capitales",
+	"type": "multiple_choice",
+	"difficulty": "media",
+	"question": "¿Cuál es la capital de Australia?",
+	"options": ["Sídney", "Melbourne", "Canberra", "Perth"],
+	"correct": 2,
+	"explanation": "Aunque Sídney es la ciudad más conocida, la capital del país es Canberra."
+  },
+  {
+	"id": "gen_007",
+	"topic": "Geografía",
+	"subtopic": "Desiertos",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿Cuál es el desierto cálido más grande del mundo?",
+	"options": ["Sahara", "Gobi", "Kalahari", "Atacama"],
+	"correct": 0,
+	"explanation": "El Sahara, en el norte de África, es el desierto cálido más extenso del planeta."
+  },
+  {
+	"id": "gen_008",
+	"topic": "Geografía",
+	"subtopic": "Océanos",
+	"type": "true_false",
+	"difficulty": "facil",
+	"question": "El océano Atlántico es el más grande del mundo.",
+	"options": ["Verdadero", "Falso"],
+	"correct": 1,
+	"explanation": "El océano más grande es el Pacífico."
+  },
+  {
+	"id": "gen_009",
+	"topic": "Geografía",
+	"subtopic": "Ríos",
+	"type": "multiple_choice",
+	"difficulty": "media",
+	"question": "¿Cuál es el río más caudaloso del mundo?",
+	"options": ["Nilo", "Misisipi", "Amazonas", "Yangtsé"],
+	"correct": 2,
+	"explanation": "El Amazonas es el río con mayor caudal del planeta."
+  },
+  {
+	"id": "gen_010",
+	"topic": "Ciencias",
+	"subtopic": "Astronomía",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿Qué planeta es conocido como el planeta rojo?",
+	"options": ["Venus", "Marte", "Júpiter", "Mercurio"],
+	"correct": 1,
+	"explanation": "Marte se ve rojizo por el óxido de hierro presente en su superficie."
+  },
+  {
+	"id": "gen_011",
+	"topic": "Ciencias",
+	"subtopic": "Química",
+	"type": "multiple_choice",
+	"difficulty": "media",
+	"question": "¿Cuál es el símbolo químico del oro?",
+	"options": ["Ag", "Go", "Au", "Or"],
+	"correct": 2,
+	"explanation": "Au viene del latín aurum, que significa oro."
+  },
+  {
+	"id": "gen_012",
+	"topic": "Ciencias",
+	"subtopic": "Física",
+	"type": "true_false",
+	"difficulty": "facil",
+	"question": "A nivel del mar, el agua hierve a 100 °C.",
+	"options": ["Verdadero", "Falso"],
+	"correct": 0,
+	"explanation": "A una presión de una atmósfera, el agua hierve a 100 °C. En las montañas hierve a menos temperatura."
+  },
+  {
+	"id": "gen_013",
+	"topic": "Ciencias",
+	"subtopic": "Cuerpo humano",
+	"type": "multiple_choice",
+	"difficulty": "media",
+	"question": "¿Cuántos huesos tiene el cuerpo de un adulto?",
+	"options": ["186", "206", "226", "256"],
+	"correct": 1,
+	"explanation": "Un adulto tiene 206 huesos. Los bebés nacen con más, y algunos se van fusionando con el crecimiento."
+  },
+  {
+	"id": "gen_014",
+	"topic": "Ciencias",
+	"subtopic": "Astronomía",
+	"type": "multiple_choice",
+	"difficulty": "dificil",
+	"question": "¿Cuál es el elemento más abundante del universo?",
+	"options": ["Oxígeno", "Helio", "Hidrógeno", "Carbono"],
+	"correct": 2,
+	"explanation": "El hidrógeno es el elemento más abundante: forma cerca del 75 % de la materia ordinaria del universo."
+  },
+  {
+	"id": "gen_015",
+	"topic": "Tecnología",
+	"subtopic": "Hardware",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿Qué significan las siglas CPU?",
+	"options": [
+	  "Unidad Central de Procesamiento",
+	  "Computadora Personal Universal",
+	  "Unidad de Control Programable",
+      "Centro de Procesamiento Unificado"
+	],
+	"correct": 0,
+	"explanation": "CPU viene de Central Processing Unit. Es el «cerebro» del computador."
+  },
+  {
+	"id": "gen_016",
+	"topic": "Tecnología",
+	"subtopic": "Programación",
+	"type": "true_false",
+	"difficulty": "media",
+	"question": "HTML es un lenguaje de programación.",
+	"options": ["Verdadero", "Falso"],
+	"correct": 1,
+	"explanation": "HTML es un lenguaje de marcado: describe la estructura de una página, pero no ejecuta lógica como lo hace un lenguaje de programación."
+  },
+  {
+	"id": "gen_017",
+	"topic": "Tecnología",
+	"subtopic": "Empresas",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿Quién fundó Microsoft junto a Paul Allen?",
+	"options": ["Steve Jobs", "Bill Gates", "Mark Zuckerberg", "Elon Musk"],
+	"correct": 1,
+	"explanation": "Bill Gates y Paul Allen fundaron Microsoft en 1975."
+  },
+  {
+	"id": "gen_018",
+	"topic": "Tecnología",
+	"subtopic": "Videojuegos",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿Qué motor de videojuegos de código abierto usa el lenguaje GDScript?",
+	"options": ["Unity", "Unreal Engine", "Godot", "GameMaker"],
+	"correct": 2,
+	"explanation": "GDScript es el lenguaje propio de Godot, un motor gratuito y de código abierto."
+  },
+  {
+	"id": "gen_019",
+	"topic": "Cultura General",
+	"subtopic": "Arte",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿Quién pintó la Mona Lisa?",
+	"options": ["Miguel Ángel", "Leonardo da Vinci", "Rafael", "Pablo Picasso"],
+	"correct": 1,
+	"explanation": "Leonardo da Vinci la pintó a inicios del siglo XVI. Hoy se exhibe en el museo del Louvre, en París."
+  },
+  {
+	"id": "gen_020",
+	"topic": "Cultura General",
+	"subtopic": "Literatura",
+	"type": "multiple_choice",
+	"difficulty": "media",
+	"question": "¿Quién escribió «Don Quijote de la Mancha»?",
+	"options": ["Gabriel García Márquez", "Miguel de Cervantes", "Pablo Neruda", "Lope de Vega"],
+	"correct": 1,
+	"explanation": "Miguel de Cervantes publicó la primera parte de la obra en 1605."
+  },
+  {
+	"id": "gen_021",
+	"topic": "Cultura General",
+	"subtopic": "Calendario",
+	"type": "true_false",
+	"difficulty": "facil",
+	"question": "Un año bisiesto tiene 366 días.",
+	"options": ["Verdadero", "Falso"],
+	"correct": 0,
+	"explanation": "En los años bisiestos febrero tiene 29 días, así que el año suma 366."
+  },
+  {
+	"id": "gen_022",
+	"topic": "Cultura General",
+	"subtopic": "Deportes",
+	"type": "multiple_choice",
+	"difficulty": "facil",
+	"question": "¿Cuántos jugadores de un mismo equipo están en el campo en un partido de fútbol?",
+	"options": ["9", "10", "11", "12"],
+	"correct": 2,
+	"explanation": "Cada equipo juega con 11 jugadores en el campo, incluido el portero."
+  }
+]

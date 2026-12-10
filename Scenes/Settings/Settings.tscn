@@ -1,0 +1,178 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/options.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Themes/main_theme.tres" id="2_theme"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0941176, 0.12549, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="AudioPanel" type="PanelContainer" parent="CenterContainer/Content"]
+layout_mode = 2
+
+[node name="AudioBox" type="VBoxContainer" parent="CenterContainer/Content/AudioPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AudioTitle" type="Label" parent="CenterContainer/Content/AudioPanel/AudioBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Audio"
+
+[node name="MusicRow" type="HBoxContainer" parent="CenterContainer/Content/AudioPanel/AudioBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/Content/AudioPanel/AudioBox/MusicRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Música"
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/Content/AudioPanel/AudioBox/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 50.0
+
+[node name="MusicValue" type="Label" parent="CenterContainer/Content/AudioPanel/AudioBox/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "50 %"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SfxRow" type="HBoxContainer" parent="CenterContainer/Content/AudioPanel/AudioBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SfxLabel" type="Label" parent="CenterContainer/Content/AudioPanel/AudioBox/SfxRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Efectos"
+vertical_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/Content/AudioPanel/AudioBox/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 80.0
+
+[node name="SfxValue" type="Label" parent="CenterContainer/Content/AudioPanel/AudioBox/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "80 %"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GamePanel" type="PanelContainer" parent="CenterContainer/Content"]
+layout_mode = 2
+
+[node name="GameBox" type="VBoxContainer" parent="CenterContainer/Content/GamePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="GameTitle" type="Label" parent="CenterContainer/Content/GamePanel/GameBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Pantalla y juego"
+
+[node name="GameGrid" type="GridContainer" parent="CenterContainer/Content/GamePanel/GameBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="ScreenLabel" type="Label" parent="CenterContainer/Content/GamePanel/GameBox/GameGrid"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Pantalla"
+vertical_alignment = 1
+
+[node name="ScreenRow" type="HBoxContainer" parent="CenterContainer/Content/GamePanel/GameBox/GameGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ExplainLabel" type="Label" parent="CenterContainer/Content/GamePanel/GameBox/GameGrid"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Explicaciones"
+vertical_alignment = 1
+
+[node name="ExplainRow" type="HBoxContainer" parent="CenterContainer/Content/GamePanel/GameBox/GameGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="HintLabel" type="Label" parent="CenterContainer/Content"]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Consejo: F11 alterna pantalla completa en cualquier momento."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="CenterContainer/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 64)
+layout_mode = 2
+text = "← Menú"
+
+[node name="Spacer" type="Control" parent="CenterContainer/Content/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResetButton" type="Button" parent="CenterContainer/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+text = "Restaurar valores"

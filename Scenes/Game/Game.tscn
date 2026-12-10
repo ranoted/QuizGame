@@ -1,0 +1,173 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/game.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Themes/main_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_timer_bg"]
+bg_color = Color(0.164706, 0.231373, 0.290196, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_timer_fill"]
+resource_local_to_scene = true
+bg_color = Color(0.117647, 0.533333, 0.898039, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0941176, 0.12549, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1200, 980)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="HBoxContainer" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="CenterContainer/Content/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "← Menú"
+
+[node name="ProgressLabel" type="Label" parent="CenterContainer/Content/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Pregunta 1 / 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/Content/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Aciertos: 0"
+vertical_alignment = 1
+
+[node name="ScoreBar" type="HBoxContainer" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TurnLabel" type="Label" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Turno"
+horizontal_alignment = 1
+
+[node name="TimerBar" type="ProgressBar" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_timer_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_timer_fill")
+max_value = 1.0
+step = 0.01
+value = 1.0
+show_percentage = false
+
+[node name="QuestionPanel" type="PanelContainer" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="QuestionBox" type="VBoxContainer" parent="CenterContainer/Content/QuestionPanel"]
+layout_mode = 2
+
+[node name="TopicRow" type="HBoxContainer" parent="CenterContainer/Content/QuestionPanel/QuestionBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopicLabel" type="Label" parent="CenterContainer/Content/QuestionPanel/QuestionBox/TopicRow"]
+unique_name_in_owner = true
+modulate = Color(0.258824, 0.647059, 0.960784, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Tema"
+horizontal_alignment = 1
+
+[node name="LevelBadge" type="Label" parent="CenterContainer/Content/QuestionPanel/QuestionBox/TopicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 22
+text = "Nivel"
+
+[node name="QuestionLabel" type="Label" parent="CenterContainer/Content/QuestionPanel/QuestionBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 44
+text = "Aquí va la pregunta"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AnswersBox" type="VBoxContainer" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FeedbackLabel" type="Label" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LifelineRow" type="HBoxContainer" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="NextButton" type="Button" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(320, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Siguiente"

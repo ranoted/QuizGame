@@ -1,0 +1,257 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/game_setup.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Themes/main_theme.tres" id="2_theme"]
+
+[node name="GameSetup" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0941176, 0.12549, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "Configurar partida"
+horizontal_alignment = 1
+
+[node name="MainRow" type="HBoxContainer" parent="CenterContainer/Content"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LeftColumn" type="VBoxContainer" parent="CenterContainer/Content/MainRow"]
+custom_minimum_size = Vector2(1050, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 18
+
+[node name="TopicsPanel" type="PanelContainer" parent="CenterContainer/Content/MainRow/LeftColumn"]
+layout_mode = 2
+
+[node name="TopicsBox" type="VBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopicsHeader" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox"]
+layout_mode = 2
+
+[node name="TopicsTitle" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox/TopicsHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Temas"
+vertical_alignment = 1
+
+[node name="SelectAllButton" type="Button" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox/TopicsHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Quitar todos"
+
+[node name="TopicsScroll" type="ScrollContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox"]
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="TopicsGrid" type="GridContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox/TopicsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="OptionsPanel" type="PanelContainer" parent="CenterContainer/Content/MainRow/LeftColumn"]
+layout_mode = 2
+
+[node name="OptionsGrid" type="GridContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="ModeLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+layout_mode = 2
+text = "Modo"
+vertical_alignment = 1
+
+[node name="ModeRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CountLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+layout_mode = 2
+text = "Preguntas"
+vertical_alignment = 1
+
+[node name="CountRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DifficultyLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+layout_mode = 2
+text = "Dificultad"
+vertical_alignment = 1
+
+[node name="DifficultyRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TimeLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+layout_mode = 2
+text = "Tiempo por pregunta"
+vertical_alignment = 1
+
+[node name="TimeRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PresenterLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+layout_mode = 2
+text = "Presentación"
+vertical_alignment = 1
+
+[node name="PresenterRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LifelinesLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+layout_mode = 2
+text = "Comodines"
+vertical_alignment = 1
+
+[node name="LifelinesRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CallLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Llamada a un amigo"
+vertical_alignment = 1
+
+[node name="CallRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TeamPanel" type="PanelContainer" parent="CenterContainer/Content/MainRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="TeamBox" type="VBoxContainer" parent="CenterContainer/Content/MainRow/TeamPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TeamTitle" type="Label" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Equipos"
+
+[node name="TeamCountLabel" type="Label" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Cantidad de equipos"
+
+[node name="TeamCountRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PlayersLabel" type="Label" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Jugadores por equipo"
+
+[node name="PlayersRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PassLabel" type="Label" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Si un equipo falla, la pregunta..."
+
+[node name="PassRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NamesLabel" type="Label" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Nombres (opcional)"
+
+[node name="NamesBox" type="VBoxContainer" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SummaryLabel" type="Label" parent="CenterContainer/Content"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 2
+text = "Se jugarán 10 preguntas"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="CenterContainer/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+text = "← Atrás"
+
+[node name="StartButton" type="Button" parent="CenterContainer/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Comenzar partida"

@@ -1,0 +1,118 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Themes/main_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://Scripts/title_fx.gd" id="3_title"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0941176, 0.12549, 1)
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Control" parent="CenterContainer/Menu"]
+custom_minimum_size = Vector2(900, 190)
+layout_mode = 2
+script = ExtResource("3_title")
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/Menu"]
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Aprende · Compite · Diviértete"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/Menu"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="CenterContainer/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="PlayButton" type="Button" parent="CenterContainer/Menu/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 70)
+layout_mode = 2
+text = "Jugar"
+
+[node name="CreateButton" type="Button" parent="CenterContainer/Menu/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 70)
+layout_mode = 2
+text = "Crear preguntas"
+
+[node name="StatsButton" type="Button" parent="CenterContainer/Menu/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 70)
+layout_mode = 2
+text = "Estadísticas"
+
+[node name="OptionsButton" type="Button" parent="CenterContainer/Menu/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 70)
+layout_mode = 2
+text = "Opciones"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/Menu/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 70)
+layout_mode = 2
+text = "Salir"
+
+[node name="VersionLabel" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -50.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v0.1"
+horizontal_alignment = 2

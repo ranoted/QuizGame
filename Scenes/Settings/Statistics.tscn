@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://dckb2p2e4pi38"]
+
+[ext_resource type="Script" uid="uid://5lur1aacbbyx" path="res://Scripts/statistics.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://bf6v5n3myxgxl" path="res://Themes/main_theme.tres" id="2_theme"]
+
+[node name="Statistics" type="Control" unique_id=1186210144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1382141468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0941176, 0.12549, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1928613124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_top = 11.0
+offset_right = -9.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 40
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=234226066]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="Margin/Content" unique_id=141153190]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "Estadísticas"
+horizontal_alignment = 1
+
+[node name="CardsGrid" type="GridContainer" parent="Margin/Content" unique_id=2031044511]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 4
+
+[node name="MainRow" type="HBoxContainer" parent="Margin/Content" unique_id=414513204]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="TopicsPanel" type="PanelContainer" parent="Margin/Content/MainRow" unique_id=1628711830]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopicsBox" type="VBoxContainer" parent="Margin/Content/MainRow/TopicsPanel" unique_id=1143201291]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopicsTitle" type="Label" parent="Margin/Content/MainRow/TopicsPanel/TopicsBox" unique_id=944536283]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Rendimiento por tema"
+
+[node name="TopicsScroll" type="ScrollContainer" parent="Margin/Content/MainRow/TopicsPanel/TopicsBox" unique_id=1254848]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="TopicsList" type="VBoxContainer" parent="Margin/Content/MainRow/TopicsPanel/TopicsBox/TopicsScroll" unique_id=1901150890]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="HistoryPanel" type="PanelContainer" parent="Margin/Content/MainRow" unique_id=93876933]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HistoryBox" type="VBoxContainer" parent="Margin/Content/MainRow/HistoryPanel" unique_id=2090068868]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HistoryTitle" type="Label" parent="Margin/Content/MainRow/HistoryPanel/HistoryBox" unique_id=233673441]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Últimas partidas"
+
+[node name="HistoryScroll" type="ScrollContainer" parent="Margin/Content/MainRow/HistoryPanel/HistoryBox" unique_id=794739879]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="HistoryList" type="VBoxContainer" parent="Margin/Content/MainRow/HistoryPanel/HistoryBox/HistoryScroll" unique_id=1325280712]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="NoteLabel" type="Label" parent="Margin/Content" unique_id=2060875824]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Los aciertos, tiempos, rachas y temas cuentan las partidas individuales; las de equipos quedan en el historial."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Content" unique_id=1470910479]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Margin/Content/Buttons" unique_id=321123591]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 64)
+layout_mode = 2
+text = "← Menú"
+
+[node name="Spacer" type="Control" parent="Margin/Content/Buttons" unique_id=341470307]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResetButton" type="Button" parent="Margin/Content/Buttons" unique_id=250534957]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+text = "Borrar estadísticas"

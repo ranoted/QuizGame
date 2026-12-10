@@ -1,0 +1,1284 @@
+[
+  {
+    "id": "bib_001",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿En cuántos días creó Dios los cielos y la tierra antes de descansar?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "10"
+    ],
+    "correct": 1,
+    "explanation": "Dios creó en seis días y descansó el séptimo (Génesis 1:1–2:3)."
+  },
+  {
+    "id": "bib_002",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Quién fue el primer hombre creado por Dios?",
+    "options": [
+      "Adán",
+      "Noé",
+      "Abel",
+      "Set"
+    ],
+    "correct": 0,
+    "explanation": "Dios formó al hombre del polvo de la tierra y le puso por nombre Adán (Génesis 2:7)."
+  },
+  {
+    "id": "bib_003",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué hijo de Adán y Eva mató a su hermano?",
+    "options": [
+      "Lamec",
+      "Enoc",
+      "Set",
+      "Caín"
+    ],
+    "correct": 3,
+    "explanation": "Caín mató a su hermano Abel por envidia (Génesis 4:8)."
+  },
+  {
+    "id": "bib_004",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuántos días y noches llovió durante el diluvio?",
+    "options": [
+      "7",
+      "40",
+      "100",
+      "150"
+    ],
+    "correct": 1,
+    "explanation": "Llovió cuarenta días y cuarenta noches sobre la tierra (Génesis 7:12)."
+  },
+  {
+    "id": "bib_005",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "true_false",
+    "difficulty": "media",
+    "question": "El arca de Noé reposó sobre los montes de Ararat.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Al bajar las aguas, el arca se detuvo sobre los montes de Ararat (Génesis 8:4)."
+  },
+  {
+    "id": "bib_006",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué señal puso Dios en el cielo como pacto con Noé después del diluvio?",
+    "options": [
+      "El arco iris",
+      "Un relámpago",
+      "Una nube de fuego",
+      "Una estrella"
+    ],
+    "correct": 0,
+    "explanation": "El arco iris es la señal del pacto de que no volvería a destruir la tierra con un diluvio (Génesis 9:13–15)."
+  },
+  {
+    "id": "bib_007",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál era el nombre original de Abraham?",
+    "options": [
+      "Isaac",
+      "Lot",
+      "Abram",
+      "Taré"
+    ],
+    "correct": 2,
+    "explanation": "Se llamaba Abram, y Dios le cambió el nombre a Abraham (Génesis 17:5)."
+  },
+  {
+    "id": "bib_008",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Quién fue el hijo prometido a Abraham y a Sara?",
+    "options": [
+      "Jacob",
+      "Isaac",
+      "Esaú",
+      "Ismael"
+    ],
+    "correct": 1,
+    "explanation": "Isaac nació cuando Abraham tenía cien años, como Dios había prometido (Génesis 21:1–5)."
+  },
+  {
+    "id": "bib_009",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué ciudades fueron destruidas con fuego y azufre en tiempos de Abraham y Lot?",
+    "options": [
+      "Sodoma y Gomorra",
+      "Tiro y Sidón",
+      "Jericó y Hai",
+      "Nínive y Babilonia"
+    ],
+    "correct": 0,
+    "explanation": "Dios hizo llover azufre y fuego sobre Sodoma y Gomorra (Génesis 19:24)."
+  },
+  {
+    "id": "bib_010",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Por qué cosa vendió Esaú su primogenitura a su hermano Jacob?",
+    "options": [
+      "Un plato de lentejas",
+      "Un campo",
+      "Un rebaño de ovejas",
+      "Una bolsa de oro"
+    ],
+    "correct": 0,
+    "explanation": "Esaú, cansado y con hambre, cambió su primogenitura por pan y un guiso de lentejas (Génesis 25:29–34)."
+  },
+  {
+    "id": "bib_011",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuántos hijos varones tuvo Jacob, cabezas de las tribus de Israel?",
+    "options": [
+      "7",
+      "10",
+      "12",
+      "13"
+    ],
+    "correct": 2,
+    "explanation": "Los hijos de Jacob fueron doce (Génesis 35:22–26)."
+  },
+  {
+    "id": "bib_012",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué regalo especial le dio Jacob a su hijo José, que despertó la envidia de sus hermanos?",
+    "options": [
+      "Una túnica de colores",
+      "Una espada",
+      "Un anillo de oro",
+      "Un rebaño propio"
+    ],
+    "correct": 0,
+    "explanation": "Jacob amaba a José más que a sus otros hijos y le hizo una túnica de diversos colores (Génesis 37:3)."
+  },
+  {
+    "id": "bib_013",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué soñó el faraón que José interpretó como siete años de abundancia y siete de hambre?",
+    "options": [
+      "Siete vacas gordas y siete flacas",
+      "Once estrellas inclinadas",
+      "Una escalera hasta el cielo",
+      "Un árbol muy alto"
+    ],
+    "correct": 0,
+    "explanation": "José interpretó que las siete vacas gordas eran siete años de abundancia y las flacas, siete años de hambre (Génesis 41)."
+  },
+  {
+    "id": "bib_014",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "true_false",
+    "difficulty": "media",
+    "question": "José llegó a ser la segunda autoridad de Egipto, después del faraón.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "El faraón puso a José sobre toda la tierra de Egipto, solo por debajo de él (Génesis 41:39–44)."
+  },
+  {
+    "id": "bib_015",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cómo llamó Jacob al lugar donde luchó con un ángel y recibió el nombre de Israel?",
+    "options": [
+      "Beerseba",
+      "Hebrón",
+      "Betel",
+      "Peniel"
+    ],
+    "correct": 3,
+    "explanation": "Jacob llamó a aquel lugar Peniel, porque dijo haber visto a Dios cara a cara (Génesis 32:30)."
+  },
+  {
+    "id": "bib_016",
+    "topic": "Biblia: Génesis",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuántos años vivió Matusalén, el hombre más longevo de la Biblia?",
+    "options": [
+      "777",
+      "930",
+      "950",
+      "969"
+    ],
+    "correct": 3,
+    "explanation": "Matusalén vivió 969 años (Génesis 5:27)."
+  },
+  {
+    "id": "bib_017",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Quién sacó al pueblo de Israel de Egipto?",
+    "options": [
+      "Abraham",
+      "Moisés",
+      "David",
+      "Josué"
+    ],
+    "correct": 1,
+    "explanation": "Dios usó a Moisés para liberar a Israel de la esclavitud en Egipto."
+  },
+  {
+    "id": "bib_018",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Quién encontró al bebé Moisés en una cesta a la orilla del río?",
+    "options": [
+      "Aarón",
+      "Una pastora",
+      "La hija del faraón",
+      "Su hermana María"
+    ],
+    "correct": 2,
+    "explanation": "La hija del faraón lo encontró y lo adoptó como hijo (Éxodo 2:5–10)."
+  },
+  {
+    "id": "bib_019",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿En qué se le apareció Dios a Moisés en el monte Horeb?",
+    "options": [
+      "En un sueño",
+      "En una zarza que ardía",
+      "En un torbellino",
+      "En una nube oscura"
+    ],
+    "correct": 1,
+    "explanation": "Una zarza ardía sin consumirse y Dios llamó a Moisés desde ella (Éxodo 3:2–4)."
+  },
+  {
+    "id": "bib_020",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿En qué se convirtió la vara de Moisés cuando la echó delante del faraón?",
+    "options": [
+      "En una rana",
+      "En un río",
+      "En fuego",
+      "En una serpiente"
+    ],
+    "correct": 3,
+    "explanation": "La vara se convirtió en serpiente como señal del poder de Dios (Éxodo 7:10)."
+  },
+  {
+    "id": "bib_021",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Cuántas plagas envió Dios sobre Egipto?",
+    "options": [
+      "Siete",
+      "Diez",
+      "Doce",
+      "Cuarenta"
+    ],
+    "correct": 1,
+    "explanation": "Fueron diez plagas, desde el agua convertida en sangre hasta la muerte de los primogénitos (Éxodo 7–12)."
+  },
+  {
+    "id": "bib_022",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál fue la última plaga sobre Egipto?",
+    "options": [
+      "Las tinieblas",
+      "Las langostas",
+      "El granizo",
+      "La muerte de los primogénitos"
+    ],
+    "correct": 3,
+    "explanation": "La décima plaga fue la muerte de los primogénitos, y de ella nace la Pascua (Éxodo 11–12)."
+  },
+  {
+    "id": "bib_023",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué celebración recuerda que el ángel pasó por alto las casas marcadas con sangre?",
+    "options": [
+      "El Día de la Expiación",
+      "Pentecostés",
+      "Los Tabernáculos",
+      "La Pascua"
+    ],
+    "correct": 3,
+    "explanation": "La Pascua recuerda la liberación de Israel y el paso del ángel (Éxodo 12:11–13)."
+  },
+  {
+    "id": "bib_024",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué mar se abrió para que el pueblo de Israel pasara en seco?",
+    "options": [
+      "El Mar Rojo",
+      "El Mar de Galilea",
+      "El Mar Mediterráneo",
+      "El Mar Muerto"
+    ],
+    "correct": 0,
+    "explanation": "Dios abrió el Mar Rojo y los israelitas cruzaron por lo seco (Éxodo 14:21–22)."
+  },
+  {
+    "id": "bib_025",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Cómo se llamaba el alimento que Dios daba cada mañana al pueblo en el desierto?",
+    "options": [
+      "Pan sin levadura",
+      "Miel",
+      "Maná",
+      "Codornices"
+    ],
+    "correct": 2,
+    "explanation": "El maná apareció cada mañana en el desierto durante cuarenta años (Éxodo 16)."
+  },
+  {
+    "id": "bib_026",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿En qué monte recibió Moisés los Diez Mandamientos?",
+    "options": [
+      "Sión",
+      "Nebo",
+      "Sinaí",
+      "Carmelo"
+    ],
+    "correct": 2,
+    "explanation": "Dios entregó la ley a Moisés en el monte Sinaí (Éxodo 19–20)."
+  },
+  {
+    "id": "bib_027",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "true_false",
+    "difficulty": "facil",
+    "question": "Los Diez Mandamientos fueron escritos en tablas de piedra.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Dios dio a Moisés dos tablas de piedra escritas por el dedo de Dios (Éxodo 31:18)."
+  },
+  {
+    "id": "bib_028",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué construyó el pueblo para adorarlo mientras Moisés estaba en el monte?",
+    "options": [
+      "Un altar de piedra",
+      "Un becerro de oro",
+      "Una torre",
+      "Una columna de bronce"
+    ],
+    "correct": 1,
+    "explanation": "Aarón fundió un becerro de oro con las joyas del pueblo (Éxodo 32:1–4)."
+  },
+  {
+    "id": "bib_029",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Quién acompañó a Moisés como su portavoz ante el faraón?",
+    "options": [
+      "Aarón",
+      "Caleb",
+      "Jetro",
+      "Josué"
+    ],
+    "correct": 0,
+    "explanation": "Aarón, hermano de Moisés, habló por él ante el faraón (Éxodo 4:14–16)."
+  },
+  {
+    "id": "bib_030",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál de estas mujeres era hermana de Moisés?",
+    "options": [
+      "Séfora",
+      "Raquel",
+      "Miriam (María)",
+      "Débora"
+    ],
+    "correct": 2,
+    "explanation": "Miriam, la profetisa, era hermana de Moisés y de Aarón (Éxodo 15:20). Séfora era su esposa."
+  },
+  {
+    "id": "bib_031",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál de estas frases aparece entre los Diez Mandamientos de Éxodo 20?",
+    "options": [
+      "No matarás",
+      "Ofrecerás un cordero cada mañana",
+      "Pagarás el diezmo",
+      "Ama a tu prójimo como a ti mismo"
+    ],
+    "correct": 0,
+    "explanation": "«No matarás» está en Éxodo 20:13. «Ama a tu prójimo como a ti mismo» es de Levítico 19:18."
+  },
+  {
+    "id": "bib_032",
+    "topic": "Biblia: Éxodo",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "Según Éxodo 7:7, ¿cuántos años tenía Moisés cuando él y Aarón hablaron con el faraón?",
+    "options": [
+      "40",
+      "60",
+      "80",
+      "120"
+    ],
+    "correct": 2,
+    "explanation": "Moisés tenía ochenta años y Aarón ochenta y tres (Éxodo 7:7)."
+  },
+  {
+    "id": "bib_033",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿A qué ciudad fue llevado cautivo Daniel?",
+    "options": [
+      "Nínive",
+      "Damasco",
+      "Roma",
+      "Babilonia"
+    ],
+    "correct": 3,
+    "explanation": "Daniel fue llevado cautivo a Babilonia siendo joven (Daniel 1:1–6)."
+  },
+  {
+    "id": "bib_034",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué rey de Babilonia se llevó cautivo a Daniel?",
+    "options": [
+      "Nabucodonosor",
+      "Ciro",
+      "Darío",
+      "Belsasar"
+    ],
+    "correct": 0,
+    "explanation": "Nabucodonosor llevó a los jóvenes de Judá a Babilonia (Daniel 1:1)."
+  },
+  {
+    "id": "bib_035",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuáles eran los nombres hebreos de Sadrac, Mesac y Abed-nego?",
+    "options": [
+      "Sem, Cam y Jafet",
+      "Caleb, Josué y Aarón",
+      "Ananías, Misael y Azarías",
+      "Pedro, Santiago y Juan"
+    ],
+    "correct": 2,
+    "explanation": "Sus nombres hebreos eran Ananías, Misael y Azarías (Daniel 1:6–7)."
+  },
+  {
+    "id": "bib_036",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué se negó a comer Daniel para no contaminarse?",
+    "options": [
+      "Pescado",
+      "Frutas",
+      "La comida y el vino del rey",
+      "Pan con miel"
+    ],
+    "correct": 2,
+    "explanation": "Daniel propuso comer legumbres y beber agua en lugar de la comida y el vino del rey (Daniel 1:8–16)."
+  },
+  {
+    "id": "bib_037",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿De qué material era la cabeza de la estatua que vio Nabucodonosor en su sueño?",
+    "options": [
+      "Bronce",
+      "Hierro",
+      "Plata",
+      "Oro"
+    ],
+    "correct": 3,
+    "explanation": "Daniel explicó que la cabeza de oro representaba a Nabucodonosor (Daniel 2:32, 37–38)."
+  },
+  {
+    "id": "bib_038",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué ordenó Nabucodonosor que todos adoraran?",
+    "options": [
+      "Un árbol sagrado",
+      "Una estatua de oro",
+      "Un becerro de bronce",
+      "Un sol de plata"
+    ],
+    "correct": 1,
+    "explanation": "El rey levantó una estatua de oro y mandó adorarla al sonido de la música (Daniel 3:1–6)."
+  },
+  {
+    "id": "bib_039",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué les pasó a Sadrac, Mesac y Abed-nego por no adorar la estatua?",
+    "options": [
+      "Fueron desterrados",
+      "Fueron lanzados a un horno de fuego",
+      "Fueron encerrados en una cárcel",
+      "Fueron lanzados a los leones"
+    ],
+    "correct": 1,
+    "explanation": "Fueron echados al horno de fuego ardiendo, pero Dios los libró sin quemarlos (Daniel 3:19–27)."
+  },
+  {
+    "id": "bib_040",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuántas personas vio el rey caminando dentro del horno de fuego?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correct": 2,
+    "explanation": "Habían echado a tres, pero el rey vio cuatro hombres sueltos que caminaban en medio del fuego (Daniel 3:24–25)."
+  },
+  {
+    "id": "bib_041",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué le ocurrió a Nabucodonosor por su orgullo, según Daniel 4?",
+    "options": [
+      "Fue encadenado y llevado a Egipto",
+      "Perdió su reino y fue herido de lepra",
+      "Quedó ciego de por vida",
+      "Fue apartado de los hombres y comió hierba como los bueyes"
+    ],
+    "correct": 3,
+    "explanation": "Dios humilló al rey hasta que reconoció que su reino viene de lo alto (Daniel 4:31–37)."
+  },
+  {
+    "id": "bib_042",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Quién era el rey cuando apareció una mano que escribió en la pared durante un banquete?",
+    "options": [
+      "Belsasar",
+      "Artajerjes",
+      "Ciro",
+      "Darío"
+    ],
+    "correct": 0,
+    "explanation": "Belsasar usaba los vasos del templo en su banquete cuando apareció la escritura (Daniel 5)."
+  },
+  {
+    "id": "bib_043",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuáles fueron las palabras escritas en la pared?",
+    "options": [
+      "Mene, Mene, Tekel, Uparsin",
+      "Aleluya, Amén, Selah",
+      "Alfa, Omega, Amén",
+      "Hosanna, Maranata, Selah"
+    ],
+    "correct": 0,
+    "explanation": "Daniel interpretó que Dios había contado, pesado y dividido el reino de Belsasar (Daniel 5:25–28)."
+  },
+  {
+    "id": "bib_044",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué rey firmó el decreto que prohibía orar a otro dios que no fuera él durante treinta días?",
+    "options": [
+      "Darío",
+      "Joacim",
+      "Nabucodonosor",
+      "Belsasar"
+    ],
+    "correct": 0,
+    "explanation": "El rey Darío firmó el decreto engañado por los gobernadores y lamentó tener que echar a Daniel al foso (Daniel 6)."
+  },
+  {
+    "id": "bib_045",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuántas veces al día oraba Daniel, con las ventanas abiertas hacia Jerusalén?",
+    "options": [
+      "Una",
+      "Dos",
+      "Tres",
+      "Siete"
+    ],
+    "correct": 2,
+    "explanation": "Daniel oraba tres veces al día, como solía hacerlo (Daniel 6:10)."
+  },
+  {
+    "id": "bib_046",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "true_false",
+    "difficulty": "facil",
+    "question": "Daniel salió ileso del foso de los leones.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Dios envió a su ángel y cerró la boca de los leones (Daniel 6:22)."
+  },
+  {
+    "id": "bib_047",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuántos años debía durar la desolación de Jerusalén, según los libros que estudiaba Daniel?",
+    "options": [
+      "40",
+      "50",
+      "70",
+      "100"
+    ],
+    "correct": 2,
+    "explanation": "Daniel entendió por las profecías de Jeremías que serían setenta años (Daniel 9:2)."
+  },
+  {
+    "id": "bib_048",
+    "topic": "Biblia: Daniel",
+    "subtopic": "Antiguo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Qué ángel explicó a Daniel la visión y le habló mientras oraba?",
+    "options": [
+      "Rafael",
+      "Uriel",
+      "Gabriel",
+      "Elías"
+    ],
+    "correct": 2,
+    "explanation": "Gabriel vino a darle entendimiento (Daniel 8:16; 9:21–22)."
+  },
+  {
+    "id": "bib_049",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "true_false",
+    "difficulty": "facil",
+    "question": "Mateo es el primer libro del Nuevo Testamento.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "El Nuevo Testamento comienza con el Evangelio según Mateo."
+  },
+  {
+    "id": "bib_050",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿En qué ciudad nació Jesús?",
+    "options": [
+      "Jerusalén",
+      "Belén",
+      "Capernaum",
+      "Nazaret"
+    ],
+    "correct": 1,
+    "explanation": "Jesús nació en Belén de Judea (Mateo 2:1)."
+  },
+  {
+    "id": "bib_051",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué regalos ofrecieron los magos a Jesús?",
+    "options": [
+      "Plata, miel y vino",
+      "Oro, incienso y mirra",
+      "Oro, plata y bronce",
+      "Pan, aceite y vino"
+    ],
+    "correct": 1,
+    "explanation": "Le presentaron oro, incienso y mirra (Mateo 2:11)."
+  },
+  {
+    "id": "bib_052",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Quién bautizó a Jesús en el río Jordán?",
+    "options": [
+      "Pedro",
+      "Andrés",
+      "Juan el Bautista",
+      "Santiago"
+    ],
+    "correct": 2,
+    "explanation": "Juan el Bautista bautizó a Jesús (Mateo 3:13–17)."
+  },
+  {
+    "id": "bib_053",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Cuántos días y noches ayunó Jesús en el desierto?",
+    "options": [
+      "3",
+      "7",
+      "40",
+      "100"
+    ],
+    "correct": 2,
+    "explanation": "Después de ayunar cuarenta días y cuarenta noches fue tentado por el diablo (Mateo 4:1–2)."
+  },
+  {
+    "id": "bib_054",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Cuántos discípulos escogió Jesús como apóstoles?",
+    "options": [
+      "7",
+      "10",
+      "12",
+      "70"
+    ],
+    "correct": 2,
+    "explanation": "Jesús escogió a doce apóstoles (Mateo 10:1–4)."
+  },
+  {
+    "id": "bib_055",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "true_false",
+    "difficulty": "media",
+    "question": "Mateo era recaudador de impuestos antes de seguir a Jesús.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Jesús vio a Mateo sentado en la mesa de los tributos y le dijo: «Sígueme» (Mateo 9:9)."
+  },
+  {
+    "id": "bib_056",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Cómo se llama el discurso de Jesús que incluye las bienaventuranzas?",
+    "options": [
+      "La última cena",
+      "El sermón del monte",
+      "La gran comisión",
+      "El discurso de Pentecostés"
+    ],
+    "correct": 1,
+    "explanation": "Las bienaventuranzas abren el Sermón del Monte (Mateo 5–7)."
+  },
+  {
+    "id": "bib_057",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué oración enseñó Jesús a sus discípulos?",
+    "options": [
+      "El Salmo 23",
+      "El Padrenuestro",
+      "El Ave María",
+      "El Credo"
+    ],
+    "correct": 1,
+    "explanation": "Jesús enseñó el Padrenuestro en el Sermón del Monte (Mateo 6:9–13)."
+  },
+  {
+    "id": "bib_058",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "En la parábola de Jesús, ¿sobre qué construyó su casa el hombre prudente?",
+    "options": [
+      "Un río",
+      "Un monte",
+      "La arena",
+      "La roca"
+    ],
+    "correct": 3,
+    "explanation": "La casa sobre la roca resistió la lluvia, los ríos y los vientos (Mateo 7:24–25)."
+  },
+  {
+    "id": "bib_059",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Con cuántos panes y peces alimentó Jesús a más de cinco mil personas?",
+    "options": [
+      "Cinco panes y dos peces",
+      "Siete panes y pocos peces",
+      "Doce panes y cinco peces",
+      "Tres panes y tres peces"
+    ],
+    "correct": 0,
+    "explanation": "Con cinco panes y dos peces alimentó a la multitud y sobraron doce cestas (Mateo 14:17–21)."
+  },
+  {
+    "id": "bib_060",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué discípulo caminó sobre el agua hacia Jesús?",
+    "options": [
+      "Tomás",
+      "Pedro",
+      "Juan",
+      "Felipe"
+    ],
+    "correct": 1,
+    "explanation": "Pedro caminó sobre el agua, pero comenzó a hundirse al dudar (Mateo 14:28–31)."
+  },
+  {
+    "id": "bib_061",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuántas monedas de plata recibió Judas por entregar a Jesús?",
+    "options": [
+      "10",
+      "12",
+      "30",
+      "50"
+    ],
+    "correct": 2,
+    "explanation": "Los principales sacerdotes le pagaron treinta piezas de plata (Mateo 26:14–15)."
+  },
+  {
+    "id": "bib_062",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Dónde oró Jesús la noche antes de ser arrestado?",
+    "options": [
+      "En la casa de Caifás",
+      "En Getsemaní",
+      "En el río Jordán",
+      "En el templo de Jerusalén"
+    ],
+    "correct": 1,
+    "explanation": "Jesús oró en Getsemaní, al pie del monte de los Olivos (Mateo 26:36–44)."
+  },
+  {
+    "id": "bib_063",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Quién negó tres veces a Jesús antes de que cantara el gallo?",
+    "options": [
+      "Juan",
+      "Judas",
+      "Pedro",
+      "Tomás"
+    ],
+    "correct": 2,
+    "explanation": "Pedro negó conocer a Jesús tres veces (Mateo 26:69–75)."
+  },
+  {
+    "id": "bib_064",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué gobernador romano ordenó la crucifixión de Jesús?",
+    "options": [
+      "Poncio Pilato",
+      "Herodes",
+      "Félix",
+      "César Augusto"
+    ],
+    "correct": 0,
+    "explanation": "Poncio Pilato entregó a Jesús para ser crucificado (Mateo 27:24–26)."
+  },
+  {
+    "id": "bib_065",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cómo se llamaba el sumo sacerdote ante quien llevaron a Jesús después de su arresto?",
+    "options": [
+      "Gamaliel",
+      "Anás",
+      "Zacarías",
+      "Caifás"
+    ],
+    "correct": 3,
+    "explanation": "Llevaron a Jesús ante Caifás, el sumo sacerdote (Mateo 26:57)."
+  },
+  {
+    "id": "bib_066",
+    "topic": "Biblia: Mateo",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es el mandato de Jesús en Mateo 28:19 conocido como la Gran Comisión?",
+    "options": [
+      "Dad a César lo que es de César",
+      "Amaos unos a otros",
+      "Velad y orad",
+      "Id y haced discípulos a todas las naciones"
+    ],
+    "correct": 3,
+    "explanation": "Jesús resucitado envió a sus discípulos a hacer discípulos a todas las naciones (Mateo 28:19–20)."
+  },
+  {
+    "id": "bib_067",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Cuál es el último libro de la Biblia?",
+    "options": [
+      "Hechos",
+      "Apocalipsis",
+      "Judas",
+      "Hebreos"
+    ],
+    "correct": 1,
+    "explanation": "El Apocalipsis cierra la Biblia con la visión de la nueva creación."
+  },
+  {
+    "id": "bib_068",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Quién escribió el Apocalipsis?",
+    "options": [
+      "Juan",
+      "Pablo",
+      "Pedro",
+      "Santiago"
+    ],
+    "correct": 0,
+    "explanation": "Juan recibió y escribió la revelación (Apocalipsis 1:1, 4, 9)."
+  },
+  {
+    "id": "bib_069",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿En qué isla estaba Juan cuando recibió la visión?",
+    "options": [
+      "Patmos",
+      "Chipre",
+      "Malta",
+      "Creta"
+    ],
+    "correct": 0,
+    "explanation": "Juan estaba desterrado en la isla de Patmos (Apocalipsis 1:9)."
+  },
+  {
+    "id": "bib_070",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿A cuántas iglesias fueron dirigidas las cartas de los capítulos 2 y 3?",
+    "options": [
+      "Doce",
+      "Cinco",
+      "Siete",
+      "Tres"
+    ],
+    "correct": 2,
+    "explanation": "Fueron siete iglesias de Asia (Apocalipsis 1:11)."
+  },
+  {
+    "id": "bib_071",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál de estas ciudades tenía una de las siete iglesias del Apocalipsis?",
+    "options": [
+      "Éfeso",
+      "Jerusalén",
+      "Roma",
+      "Corinto"
+    ],
+    "correct": 0,
+    "explanation": "Éfeso fue la primera de las siete iglesias (Apocalipsis 2:1). Corinto y Roma tuvieron iglesias, pero no están entre las siete."
+  },
+  {
+    "id": "bib_072",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Qué dijo Jesús de la iglesia de Laodicea?",
+    "options": [
+      "Que era fiel hasta la muerte",
+      "Que tenía poca fuerza",
+      "Que había dejado su primer amor",
+      "Que era tibia, ni fría ni caliente"
+    ],
+    "correct": 3,
+    "explanation": "A Laodicea le dijo que por ser tibia la vomitaría de su boca (Apocalipsis 3:15–16)."
+  },
+  {
+    "id": "bib_073",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "facil",
+    "question": "¿Qué dos letras griegas usa Jesús para decir que es «el principio y el fin»?",
+    "options": [
+      "Alfa y Omega",
+      "Delta y Sigma",
+      "Pi y Omega",
+      "Beta y Gamma"
+    ],
+    "correct": 0,
+    "explanation": "Jesús dice: «Yo soy el Alfa y la Omega» (Apocalipsis 1:8; 22:13)."
+  },
+  {
+    "id": "bib_074",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuántos sellos tenía el libro que solo el Cordero pudo abrir?",
+    "options": [
+      "Cuatro",
+      "Siete",
+      "Diez",
+      "Doce"
+    ],
+    "correct": 1,
+    "explanation": "El libro estaba sellado con siete sellos (Apocalipsis 5:1; 6)."
+  },
+  {
+    "id": "bib_075",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuántos son los jinetes que aparecen al abrirse los primeros sellos?",
+    "options": [
+      "Tres",
+      "Cuatro",
+      "Siete",
+      "Doce"
+    ],
+    "correct": 1,
+    "explanation": "Los cuatro jinetes aparecen con los primeros cuatro sellos (Apocalipsis 6:1–8)."
+  },
+  {
+    "id": "bib_076",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cuántos fueron sellados de las tribus de Israel, según Apocalipsis 7?",
+    "options": [
+      "12.000",
+      "70.000",
+      "144.000",
+      "1.000.000"
+    ],
+    "correct": 2,
+    "explanation": "Juan oyó el número de los sellados: ciento cuarenta y cuatro mil (Apocalipsis 7:4)."
+  },
+  {
+    "id": "bib_077",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuál es el número de la bestia, según Apocalipsis 13:18?",
+    "options": [
+      "999",
+      "333",
+      "666",
+      "777"
+    ],
+    "correct": 2,
+    "explanation": "El texto dice: «Su número es seiscientos sesenta y seis» (Apocalipsis 13:18)."
+  },
+  {
+    "id": "bib_078",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿Cómo se llama el lugar donde se reúnen los reyes para la batalla final?",
+    "options": [
+      "Armagedón",
+      "Getsemaní",
+      "Gólgota",
+      "Betel"
+    ],
+    "correct": 0,
+    "explanation": "Los espíritus reúnen a los reyes en un lugar llamado Armagedón (Apocalipsis 16:16)."
+  },
+  {
+    "id": "bib_079",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "true_false",
+    "difficulty": "media",
+    "question": "En el Apocalipsis, la nueva Jerusalén desciende del cielo, de parte de Dios.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Juan vio la santa ciudad, la nueva Jerusalén, descender del cielo, de Dios (Apocalipsis 21:2)."
+  },
+  {
+    "id": "bib_080",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "media",
+    "question": "¿Cuántas puertas tiene la nueva Jerusalén?",
+    "options": [
+      "Siete",
+      "Diez",
+      "Doce",
+      "Veinticuatro"
+    ],
+    "correct": 2,
+    "explanation": "La ciudad tiene doce puertas, con los nombres de las doce tribus de Israel (Apocalipsis 21:12)."
+  },
+  {
+    "id": "bib_081",
+    "topic": "Biblia: Apocalipsis",
+    "subtopic": "Nuevo Testamento",
+    "type": "multiple_choice",
+    "difficulty": "dificil",
+    "question": "¿De qué estaba hecha cada una de las puertas de la nueva Jerusalén?",
+    "options": [
+      "De oro puro",
+      "De una sola perla",
+      "De cristal",
+      "De marfil"
+    ],
+    "correct": 1,
+    "explanation": "Cada puerta era de una sola perla (Apocalipsis 21:21)."
+  }
+]
