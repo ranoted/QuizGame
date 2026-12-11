@@ -408,7 +408,10 @@ func _update_question_panel() -> void:
 		return
 
 	var clue: Dictionary = session.get_current_clue()
-	if clue.is_empty() or clue["status"] != "pending":
+	var status: String = str(clue["status"])
+
+	# Si no hay clue o está en estado "entre turnos" (vacío)
+	if clue.is_empty() or status == "empty":
 		var waiting: Label = Label.new()
 		waiting.text = "Esperando respuesta..."
 		waiting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -441,22 +444,32 @@ func _update_question_panel() -> void:
 	question_label.add_theme_font_size_override("font_size", 32)
 	question_box.add_child(question_label)
 
-	# Respuesta correcta (se muestra tras responder/revelar)
+	# Respuesta correcta (se muestra cuando se revela o responde)
+	var show_answer: bool = status != "pending"
 	var answer_label: Label = Label.new()
 	answer_label.text = "Respuesta: %s" % str(clue["correct_text"])
 	answer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	answer_label.add_theme_font_size_override("font_size", 28)
 	answer_label.add_theme_color_override("font_color", COLOR_OK)
-	answer_label.visible = (str(clue["status"]) != "pending")
+	answer_label.visible = show_answer
 	answer_label.name = "answer_label"
 	question_box.add_child(answer_label)
 
-	# Indicador de estado (el público no ve la respuesta hasta que se revela)
+	# Indicador de estado
 	var status_label: Label = Label.new()
-	if str(clue["status"]) == "pending":
-		status_label.text = "Jugador respondiendo..."
-	else:
-		status_label.text = ""
+	match status:
+		"pending":
+			status_label.text = "Jugador respondiendo..."
+		"revealed":
+			status_label.text = "Respuesta revelada por el presentador"
+		"correct":
+			status_label.text = "¡Correcto!"
+		"incorrect":
+			status_label.text = "Incorrecto"
+		"passed":
+			status_label.text = "Pasapalabra"
+		"empty":
+			status_label.text = ""
 	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_label.add_theme_font_size_override("font_size", 20)
 	status_label.add_theme_color_override("font_color", PURPLE_LIGHT)

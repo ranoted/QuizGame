@@ -406,7 +406,10 @@ func _build_clue_panel() -> void:
 		return
 
 	var clue: Dictionary = session.get_current_clue()
-	if clue.is_empty() or clue["status"] != "pending":
+	var status: String = str(clue["status"])
+
+	# Si no hay clue o está en estado "entre turnos" (vacío)
+	if clue.is_empty() or status == "empty":
 		var waiting: Label = Label.new()
 		waiting.text = "Sin pregunta activa"
 		waiting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -438,7 +441,7 @@ func _build_clue_panel() -> void:
 	question_label.add_theme_font_size_override("font_size", 36)
 	clue_box.add_child(question_label)
 
-	# Respuesta correcta (visible para el presentador)
+	# Respuesta correcta (visible para el presentador siempre)
 	var correct_text: String = str(clue["correct_text"])
 	var answer: Label = Label.new()
 	answer.text = "✓ Respuesta correcta: %s" % correct_text
@@ -457,40 +460,66 @@ func _build_clue_panel() -> void:
 		expl.add_theme_font_size_override("font_size", 20)
 		clue_box.add_child(expl)
 
-	# Botones de juzgar para el presentador
-	var btn_row: HBoxContainer = HBoxContainer.new()
-	btn_row.add_theme_constant_override("separation", 20)
-	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	clue_box.add_child(btn_row)
+	# Indicador de estado para el presentador
+	var status_label: Label = Label.new()
+	match status:
+		"pending":
+			status_label.text = "Esperando respuesta del jugador..."
+		"revealed":
+			status_label.text = "RESPUESTA REVELADA AL PÚBLICO"
+		"correct":
+			status_label.text = "✓ Jugador acertó"
+		"incorrect":
+			status_label.text = "✗ Jugador falló"
+		"passed":
+			status_label.text = "Pasapalabra"
+	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_label.add_theme_font_size_override("font_size", 22)
+	if status == "revealed":
+		status_label.add_theme_color_override("font_color", COLOR_WARN)
+	elif status == "correct":
+		status_label.add_theme_color_override("font_color", COLOR_TEXT_OK)
+	elif status == "incorrect":
+		status_label.add_theme_color_override("font_color", COLOR_TEXT_BAD)
+	else:
+		status_label.add_theme_color_override("font_color", PURPLE_LIGHT)
+	clue_box.add_child(status_label)
 
-	var correct_btn: Button = Button.new()
-	correct_btn.text = "✓  Acertó"
-	correct_btn.custom_minimum_size = Vector2(200, 60)
-	correct_btn.add_theme_font_size_override("font_size", 28)
-	UIFX.paint_button(correct_btn, COLOR_OK)
-	correct_btn.pressed.connect(_on_answer_judged.bind(true))
-	UIFX.setup_button(correct_btn)
-	btn_row.add_child(correct_btn)
+	# Botones de juzgar para el presentador (solo cuando está pendiente la respuesta)
+	if status == "pending":
+		var btn_row: HBoxContainer = HBoxContainer.new()
+		btn_row.add_theme_constant_override("separation", 20)
+		btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		clue_box.add_child(btn_row)
 
-	var wrong_btn: Button = Button.new()
-	wrong_btn.text = "✗  Falló"
-	wrong_btn.custom_minimum_size = Vector2(200, 60)
-	wrong_btn.add_theme_font_size_override("font_size", 28)
-	UIFX.paint_button(wrong_btn, COLOR_BAD)
-	wrong_btn.pressed.connect(_on_answer_judged.bind(false))
-	UIFX.setup_button(wrong_btn)
-	btn_row.add_child(wrong_btn)
+		var correct_btn: Button = Button.new()
+		correct_btn.text = "✓  Acertó"
+		correct_btn.custom_minimum_size = Vector2(200, 60)
+		correct_btn.add_theme_font_size_override("font_size", 28)
+		UIFX.paint_button(correct_btn, COLOR_OK)
+		correct_btn.pressed.connect(_on_answer_judged.bind(true))
+		UIFX.setup_button(correct_btn)
+		btn_row.add_child(correct_btn)
 
-	# Pasapalabra button for host
-	if PasapalabraConfig.allow_pass:
-		var pass_host_btn: Button = Button.new()
-		pass_host_btn.text = "Pasapalabra"
-		pass_host_btn.custom_minimum_size = Vector2(200, 60)
-		pass_host_btn.add_theme_font_size_override("font_size", 28)
-		UIFX.paint_button(pass_host_btn, COLOR_WARN)
-		pass_host_btn.pressed.connect(_on_pass_pressed)
-		UIFX.setup_button(pass_host_btn)
-		btn_row.add_child(pass_host_btn)
+		var wrong_btn: Button = Button.new()
+		wrong_btn.text = "✗  Falló"
+		wrong_btn.custom_minimum_size = Vector2(200, 60)
+		wrong_btn.add_theme_font_size_override("font_size", 28)
+		UIFX.paint_button(wrong_btn, COLOR_BAD)
+		wrong_btn.pressed.connect(_on_answer_judged.bind(false))
+		UIFX.setup_button(wrong_btn)
+		btn_row.add_child(wrong_btn)
+
+		# Pasapalabra button for host
+		if PasapalabraConfig.allow_pass:
+			var pass_host_btn: Button = Button.new()
+			pass_host_btn.text = "Pasapalabra"
+			pass_host_btn.custom_minimum_size = Vector2(200, 60)
+			pass_host_btn.add_theme_font_size_override("font_size", 28)
+			UIFX.paint_button(pass_host_btn, COLOR_WARN)
+			pass_host_btn.pressed.connect(_on_pass_pressed)
+			UIFX.setup_button(pass_host_btn)
+			btn_row.add_child(pass_host_btn)
 
 func _update_scoreboard() -> void:
 	for t in session.team_count():
