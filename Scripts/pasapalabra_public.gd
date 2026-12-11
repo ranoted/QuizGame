@@ -32,6 +32,9 @@ var score_labels: Array = []
 var shown_scores: Array = []
 var last_tick_sec: int = -1
 
+var pause_overlay: ColorRect
+var _pause_shown: bool = false
+
 # Colores de equipos (igual que GameSession)
 const TEAM_COLORS: Array[Color] = [
 	Color("#2196F3"),  # Azul
@@ -196,6 +199,22 @@ func _build_ui() -> void:
 	# Construir scoreboards iniciales
 	_build_scoreboards()
 
+	# Pausa overlay
+	pause_overlay = ColorRect.new()
+	pause_overlay.color = Color(0, 0, 0, 0.78)
+	pause_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pause_overlay.visible = false
+	pause_overlay.modulate.a = 0.0
+	add_child(pause_overlay)
+	pause_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var pause_label := Label.new()
+	pause_label.text = "PAUSA"
+	pause_label.add_theme_font_size_override("font_size", 140)
+	pause_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pause_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	pause_overlay.add_child(pause_label)
+	pause_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
 func _build_rosco_letters() -> void:
 	letter_buttons.clear()
 	var rosco: Array = session.get_current_rosco()
@@ -288,6 +307,12 @@ func _build_scoreboards() -> void:
 func _refresh() -> void:
 	var finished: bool = session.finished
 	var has_clue: bool = not finished and not session.get_current_clue().is_empty()
+
+	# Pausa (no se muestra sobre los resultados finales)
+	var want_pause := session.paused and not finished
+	if want_pause != _pause_shown:
+		_pause_shown = want_pause
+		_fade_overlay(pause_overlay, want_pause)
 
 	# Reconstruir rosco si cambió de jugador
 	var current_rosco: Array = session.get_current_rosco()
@@ -573,6 +598,22 @@ func _big_label(text: String, font_size: int, color: Color) -> Label:
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	return label
+
+
+func _fade_overlay(overlay: Control, show_it: bool) -> void:
+	if overlay.has_meta("fx_tween"):
+		var old: Tween = overlay.get_meta("fx_tween")
+		if old and old.is_valid():
+			old.kill()
+
+	var t := overlay.create_tween()
+	overlay.set_meta("fx_tween", t)
+	if show_it:
+		overlay.visible = true
+		t.tween_property(overlay, "modulate:a", 1.0, 0.3)
+	else:
+		t.tween_property(overlay, "modulate:a", 0.0, 0.25)
+		t.tween_callback(overlay.hide)
 
 
 func _process(delta: float) -> void:

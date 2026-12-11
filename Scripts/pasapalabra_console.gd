@@ -35,6 +35,7 @@ var timer_label: Label
 var current_player_label: Label
 var pass_button: Button
 var hint_label: Label
+var pause_button: Button
 var overlay: Control = null
 var toast_label: Label = null
 
@@ -156,6 +157,16 @@ func _build_ui() -> void:
 		timer_bar.add_theme_stylebox_override("background", bar_bg)
 		timer_bar.add_theme_stylebox_override("fill", timer_fill)
 		timer_box.add_child(timer_bar)
+
+	# Botón Pausa
+	pause_button = Button.new()
+	pause_button.text = "Pausar (P)"
+	pause_button.custom_minimum_size = Vector2(160, 50)
+	pause_button.add_theme_font_size_override("font_size", 22)
+	UIFX.paint_button(pause_button, COLOR_WARN)
+	pause_button.pressed.connect(_on_pause_pressed)
+	UIFX.setup_button(pause_button)
+	header.add_child(pause_button)
 
 	# Área principal: rosco a la izquierda, panel de pista a la derecha
 	var main_area: HBoxContainer = HBoxContainer.new()
@@ -536,6 +547,10 @@ func _update_controls() -> void:
 	var clue: Dictionary = session.get_current_clue()
 	pass_button.disabled = clue.is_empty() or clue["status"] != "pending"
 
+	# Actualizar texto del botón pausa
+	if pause_button:
+		pause_button.text = "Continuar (P)" if session.paused else "Pausar (P)"
+
 func _format_time(seconds: float) -> String:
 	var s: int = int(ceil(seconds))
 	var m: int = s / 60
@@ -543,6 +558,10 @@ func _format_time(seconds: float) -> String:
 	return "%d:%02d" % [m, s]
 
 # ---------- Acciones del presentador ----------
+
+func _on_pause_pressed() -> void:
+	Audio.play_sfx("click")
+	session.toggle_pause()
 
 func _on_pass_pressed() -> void:
 	if session.finished:
