@@ -314,7 +314,6 @@ func reveal_current() -> void:
 	if not clue.is_empty() and clue["status"] == "pending":
 		clue["status"] = "revealed"
 		running = false
-		_next_turn()
 		changed.emit()
 
 func toggle_pause() -> void:

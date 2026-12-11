@@ -158,16 +158,6 @@ func _build_ui() -> void:
 		timer_bar.add_theme_stylebox_override("fill", timer_fill)
 		timer_box.add_child(timer_bar)
 
-	# Botón Pausa
-	pause_button = Button.new()
-	pause_button.text = "Pausar (P)"
-	pause_button.custom_minimum_size = Vector2(160, 50)
-	pause_button.add_theme_font_size_override("font_size", 22)
-	UIFX.paint_button(pause_button, COLOR_WARN)
-	pause_button.pressed.connect(_on_pause_pressed)
-	UIFX.setup_button(pause_button)
-	header.add_child(pause_button)
-
 	# Área principal: rosco a la izquierda, panel de pista a la derecha
 	var main_area: HBoxContainer = HBoxContainer.new()
 	main_area.add_theme_constant_override("separation", 20)
@@ -262,6 +252,16 @@ func _build_ui() -> void:
 	next_btn.pressed.connect(_on_next_pressed)
 	UIFX.setup_button(next_btn)
 	controls.add_child(next_btn)
+
+	# Botón Pausa (abajo con los controles)
+	pause_button = Button.new()
+	pause_button.text = "Pausar (P)"
+	pause_button.custom_minimum_size = Vector2(160, 56)
+	pause_button.add_theme_font_size_override("font_size", 24)
+	UIFX.paint_button(pause_button, COLOR_WARN)
+	pause_button.pressed.connect(_on_pause_pressed)
+	UIFX.setup_button(pause_button)
+	controls.add_child(pause_button)
 
 	# Ayuda de teclas
 	hint_label = Label.new()
@@ -576,9 +576,16 @@ func _on_reveal_pressed() -> void:
 func _on_next_pressed() -> void:
 	if session.finished:
 		return
-	# Forzar siguiente (como si fallara)
 	var clue: Dictionary = session.get_current_clue()
-	if not clue.is_empty() and clue["status"] == "pending":
+	if clue.is_empty():
+		return
+	# Si está revelada, solo avanzar (sin penalización)
+	if str(clue["status"]) == "revealed":
+		session._next_turn()
+		session.changed.emit()
+		return
+	# Si está pendiente, forzar siguiente (como si fallara)
+	if str(clue["status"]) == "pending":
 		clue["status"] = "incorrect"
 		if PasapalabraConfig.penalty:
 			session.scores[session.current_player] -= 1
