@@ -29,7 +29,7 @@ var teams_finished: Array = []      # Bool por equipo: true si terminó su rosco
 
 func setup() -> void:
 	team_names = PasapalabraConfig.team_names.duplicate()
-	var n := team_names.size()
+	var n: int = team_names.size()
 	scores.resize(n)
 	scores.fill(0)
 	current_player = 0
@@ -49,7 +49,7 @@ func _build_all_roscas() -> void:
 	current_letter_indices.clear()
 	passed_letters.clear()
 
-	var n_teams := team_names.size()
+	var n_teams: int = team_names.size()
 	for team_idx in n_teams:
 		var rosco: Array = _build_single_rosco()
 		roscas.append(rosco)
@@ -61,7 +61,7 @@ func _build_all_roscas() -> void:
 
 func _build_single_rosco() -> Array:
 	var rosco: Array = []
-	var all := QuestionLoader.load_all()
+	var all: Array = QuestionLoader.load_all()
 	var pool: Array = []
 	for q in all:
 		if str(q.get("topic", "")) == "Pasapalabra" and str(q.get("type", "")) == "multiple_choice":
@@ -71,8 +71,8 @@ func _build_single_rosco() -> Array:
 
 	var by_letter: Dictionary = {}
 	for q in pool:
-		var question_text := str(q.get("question", ""))
-		var letter := question_text.get_slice(":", 0).strip_edges().to_upper()
+		var question_text: String = str(q.get("question", ""))
+		var letter: String = question_text.get_slice(":", 0).strip_edges().to_upper()
 		if letter.length() == 1 and LETTERS.find(letter) >= 0:
 			if not by_letter.has(letter):
 				by_letter[letter] = q
@@ -81,8 +81,8 @@ func _build_single_rosco() -> Array:
 		if by_letter.has(letter):
 			var q: Dictionary = by_letter[letter]
 			var original: Array = q.get("options", [])
-			var correct_idx := int(q.get("correct", 0))
-			var correct_text := str(original[correct_idx])
+			var correct_idx: int = int(q.get("correct", 0))
+			var correct_text: String = str(original[correct_idx])
 			var options: Array = original.duplicate()
 			options.shuffle()
 			rosco.append({
@@ -119,7 +119,7 @@ func _find_next_pending_for_player(player_idx: int) -> void:
 	_check_all_finished()
 
 func _check_all_finished() -> void:
-	var all_done := true
+	var all_done: bool = true
 	for done in teams_finished:
 		if not done:
 			all_done = false
@@ -130,8 +130,8 @@ func _check_all_finished() -> void:
 		rosco_finished.emit(_get_winner())
 
 func _get_winner() -> int:
-	var best := -1
-	var best_score := -1
+	var best: int = -1
+	var best_score: int = -1
 	for i in scores.size():
 		if scores[i] > best_score:
 			best_score = scores[i]
@@ -204,14 +204,22 @@ func select_answer(option_index: int) -> bool:
 		scores[current_player] += 1
 		clue["status"] = "correct"
 		Audio.play_sfx("correct")
+		# Si acierta, buscar la siguiente letra pendiente DEL MISMO JUGADOR
+		_find_next_pending_for_player(current_player)
+		# NO cambiar de jugador - sigue el mismo
+		if PasapalabraConfig.time_per_rosco == 0:
+			running = false
+		else:
+			running = true
 	else:
 		if PasapalabraConfig.penalty:
 			scores[current_player] -= 1
 		clue["status"] = "incorrect"
 		Audio.play_sfx("wrong")
+		# Si falla, pasa al siguiente jugador
+		_next_turn()
 
 	answered.emit(is_correct)
-	_next_turn()
 	changed.emit()
 	return true
 
@@ -230,14 +238,22 @@ func judge_answer(is_correct: bool) -> bool:
 		scores[current_player] += 1
 		clue["status"] = "correct"
 		Audio.play_sfx("correct")
+		# Si acierta, buscar la siguiente letra pendiente DEL MISMO JUGADOR
+		_find_next_pending_for_player(current_player)
+		# NO cambiar de jugador - sigue el mismo
+		if PasapalabraConfig.time_per_rosco == 0:
+			running = false
+		else:
+			running = true
 	else:
 		if PasapalabraConfig.penalty:
 			scores[current_player] -= 1
 		clue["status"] = "incorrect"
 		Audio.play_sfx("wrong")
+		# Si falla, pasa al siguiente jugador
+		_next_turn()
 
 	answered.emit(is_correct)
-	_next_turn()
 	changed.emit()
 	return true
 
@@ -259,11 +275,11 @@ func pass_letter() -> bool:
 
 func _next_turn() -> void:
 	# Cambiar de jugador
-	var n := team_count()
+	var n: int = team_count()
 	current_player = (current_player + 1) % n
 
 	# Saltar jugadores que ya terminaron
-	var attempts := 0
+	var attempts: int = 0
 	while teams_finished[current_player] and attempts < n:
 		current_player = (current_player + 1) % n
 		attempts += 1

@@ -17,7 +17,7 @@ var session: PasapalabraSession
 
 var root_box: VBoxContainer
 var rosco_grid: GridContainer
-var letter_buttons: Array[Button] = []
+var letter_buttons: Array = []
 var rosco_panel: PanelContainer
 var question_panel: PanelContainer
 var question_box: VBoxContainer
@@ -42,7 +42,7 @@ func _ready() -> void:
 	UIFX.fade_in(root_box, 0.5)
 
 func _build_ui() -> void:
-	var margin := MarginContainer.new()
+	var margin: MarginContainer = MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 40)
 	margin.add_theme_constant_override("margin_right", 40)
 	margin.add_theme_constant_override("margin_top", 26)
@@ -54,7 +54,7 @@ func _build_ui() -> void:
 	root_box.add_theme_constant_override("separation", 12)
 	margin.add_child(root_box)
 
-	var title := Label.new()
+	var title: Label = Label.new()
 	title.text = "PASAPALABRA"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 56)
@@ -64,7 +64,7 @@ func _build_ui() -> void:
 	root_box.add_child(title)
 
 	# Área principal: rosco a la izquierda, pregunta a la derecha
-	var main_area := HBoxContainer.new()
+	var main_area: HBoxContainer = HBoxContainer.new()
 	main_area.add_theme_constant_override("separation", 24)
 	main_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root_box.add_child(main_area)
@@ -74,7 +74,7 @@ func _build_ui() -> void:
 	rosco_panel.custom_minimum_size = Vector2(500, 500)
 	rosco_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	rosco_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var sb := StyleBoxFlat.new()
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	sb.bg_color = Color("#0D1B2A")
 	sb.border_color = PURPLE  # Se actualiza en _refresh()
 	sb.set_border_width_all(4)
@@ -98,7 +98,7 @@ func _build_ui() -> void:
 	question_panel = PanelContainer.new()
 	question_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	question_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var qsb := StyleBoxFlat.new()
+	var qsb: StyleBoxFlat = StyleBoxFlat.new()
 	qsb.bg_color = Color("#10283A")
 	qsb.border_color = PURPLE_LIGHT
 	qsb.set_border_width_all(3)
@@ -127,7 +127,7 @@ func _build_ui() -> void:
 
 	# Temporizador (si hay límite)
 	if PasapalabraConfig.time_per_rosco > 0:
-		var timer_box := VBoxContainer.new()
+		var timer_box: VBoxContainer = VBoxContainer.new()
 		timer_box.alignment = BoxContainer.ALIGNMENT_CENTER
 		timer_box.custom_minimum_size = Vector2(0, 60)
 		root_box.add_child(timer_box)
@@ -144,7 +144,7 @@ func _build_ui() -> void:
 		timer_bar.max_value = PasapalabraConfig.time_per_rosco
 		timer_bar.value = PasapalabraConfig.time_per_rosco
 		timer_bar.show_percentage = false
-		var bar_bg := StyleBoxFlat.new()
+		var bar_bg: StyleBoxFlat = StyleBoxFlat.new()
 		bar_bg.bg_color = Color("#2A3B4A")
 		bar_bg.set_corner_radius_all(10)
 		timer_fill = StyleBoxFlat.new()
@@ -159,7 +159,7 @@ func _build_rosco_letters() -> void:
 	var rosco: Array = session.get_current_rosco()
 	for i in rosco.size():
 		var r: Dictionary = rosco[i]
-		var b := Button.new()
+		var b: Button = Button.new()
 		b.custom_minimum_size = Vector2(60, 60)
 		b.add_theme_font_size_override("font_size", 26)
 		b.add_theme_color_override("font_color", Color.WHITE)
@@ -178,10 +178,10 @@ func _build_scoreboard() -> void:
 	root_box.add_child(score_bar)
 
 	for t in session.team_count():
-		var panel := PanelContainer.new()
+		var panel: PanelContainer = PanelContainer.new()
 		panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		var team_color: Color = GameSession.TEAM_COLORS[t % GameSession.TEAM_COLORS.size()]
-		var psb := StyleBoxFlat.new()
+		var psb: StyleBoxFlat = StyleBoxFlat.new()
 		psb.bg_color = COLOR_PANEL
 		psb.border_color = team_color
 		psb.set_border_width_all(4)
@@ -192,19 +192,19 @@ func _build_scoreboard() -> void:
 		psb.content_margin_bottom = 12
 		panel.add_theme_stylebox_override("panel", psb)
 
-		var box := VBoxContainer.new()
+		var box: VBoxContainer = VBoxContainer.new()
 		box.alignment = BoxContainer.ALIGNMENT_CENTER
 		box.add_theme_constant_override("separation", 4)
 		panel.add_child(box)
 
-		var name := Label.new()
+		var name: Label = Label.new()
 		name.text = session.team_name(t)
 		name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name.add_theme_font_size_override("font_size", 28)
 		name.add_theme_color_override("font_color", Color.WHITE)
 		box.add_child(name)
 
-		var score := Label.new()
+		var score: Label = Label.new()
 		score.text = "0"
 		score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		score.add_theme_font_size_override("font_size", 42)
@@ -253,7 +253,7 @@ func _update_rosco_border() -> void:
 	var team_idx: int = session.current_player
 	if team_idx >= 0 and team_idx < session.team_count():
 		var team_color: Color = GameSession.TEAM_COLORS[team_idx % GameSession.TEAM_COLORS.size()]
-		var sb := StyleBoxFlat.new()
+		var sb: StyleBoxFlat = StyleBoxFlat.new()
 		sb.bg_color = Color("#0D1B2A")
 		sb.border_color = team_color
 		sb.set_border_width_all(6)
@@ -305,7 +305,7 @@ func _update_question_panel() -> void:
 
 	var clue: Dictionary = session.get_current_clue()
 	if clue.is_empty() or clue["status"] != "pending":
-		var waiting := Label.new()
+		var waiting: Label = Label.new()
 		waiting.text = "Esperando respuesta..."
 		waiting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		waiting.add_theme_font_size_override("font_size", 36)
@@ -319,7 +319,7 @@ func _update_question_panel() -> void:
 
 	# Letra (si está activado)
 	if PasapalabraConfig.show_letter_hint:
-		var letter_label := Label.new()
+		var letter_label: Label = Label.new()
 		letter_label.text = "Letra:  %s" % str(clue["letter"])
 		letter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		letter_label.add_theme_font_size_override("font_size", 64)
@@ -329,7 +329,7 @@ func _update_question_panel() -> void:
 		question_box.add_child(letter_label)
 
 	# Pregunta
-	var question_label := Label.new()
+	var question_label: Label = Label.new()
 	question_label.text = str(q.get("question", ""))
 	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	question_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -338,7 +338,7 @@ func _update_question_panel() -> void:
 	question_box.add_child(question_label)
 
 	# Indicador de estado (el público no ve la respuesta hasta que se revela)
-	var status_label := Label.new()
+	var status_label: Label = Label.new()
 	status_label.text = "Jugador respondiendo..."
 	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_label.add_theme_font_size_override("font_size", 28)
@@ -348,7 +348,7 @@ func _update_question_panel() -> void:
 
 func _update_scoreboard() -> void:
 	for t in session.team_count():
-		var label := score_labels[t]
+		var label: Label = score_labels[t]
 		var name: String = session.team_name(t)
 		var score: int = int(session.scores[t])
 		var is_current: bool = t == session.current_player
@@ -364,7 +364,7 @@ func _update_scoreboard() -> void:
 			shown_scores[t] = score
 
 		var team_color: Color = GameSession.TEAM_COLORS[t % GameSession.TEAM_COLORS.size()]
-		var psb := StyleBoxFlat.new()
+		var psb: StyleBoxFlat = StyleBoxFlat.new()
 		psb.bg_color = COLOR_PANEL
 		if is_current:
 			psb.border_color = team_color.lightened(0.5)
@@ -403,8 +403,8 @@ func _update_timer() -> void:
 		timer_bar.value = timer_bar.max_value
 
 func _format_time(seconds: float) -> String:
-	var s := int(ceil(seconds))
-	var m := s / 60
+	var s: int = int(ceil(seconds))
+	var m: int = s / 60
 	s = s % 60
 	return "%d:%02d" % [m, s]
 
@@ -419,12 +419,12 @@ func _show_results() -> void:
 	var ranking: Array = []
 	for t in session.team_count():
 		ranking.append({"team": t, "name": session.team_name(t), "score": int(session.scores[t])})
-	ranking.sort_custom(func(a, b): return int(a["score"]) > int(b["score"]))
+	ranking.sort_custom(func(a: Dictionary, b: Dictionary): return int(a["score"]) > int(b["score"]))
 
 	for i in ranking.size():
 		var e: Dictionary = ranking[i]
 		var color: Color = GameSession.TEAM_COLORS[e["team"] % GameSession.TEAM_COLORS.size()].lightened(0.25)
-		var font_size := 64 if i == 0 else 48
+		var font_size: int = 64 if i == 0 else 48
 		rows.append(_big_label("%d.  %s  —  %d aciertos" % [i + 1, str(e["name"]), e["score"]], font_size, color))
 
 	if ranking.size() > 0 and int(ranking[0]["score"]) == int(ranking[ranking.size() - 1]["score"]):
@@ -440,7 +440,7 @@ func _show_results() -> void:
 	Audio.play_sfx("victory")
 
 func _big_label(text: String, font_size: int, color: Color) -> Label:
-	var label := Label.new()
+	var label: Label = Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", font_size)
@@ -453,6 +453,6 @@ func _process(delta: float) -> void:
 		_update_timer()
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
+	var key: InputEventKey = event as InputEventKey
 	if key and key.pressed and not key.echo and session != null:
 		session.key_forwarded.emit(key)

@@ -28,7 +28,6 @@ var question_box: VBoxContainer
 var timer_bar: ProgressBar
 var timer_fill: StyleBoxFlat
 var timer_label: Label
-var score_bar: HBoxContainer
 var score_labels: Array = []
 var score_panels: Array = []
 var shown_scores: Array = []
@@ -39,6 +38,8 @@ var wrong_button: Button
 var back_button: Button
 var overlay: Control = null
 var last_tick_sec: int = -1
+var left_scoreboard_container: VBoxContainer
+var right_scoreboard_container: VBoxContainer
 
 func _ready() -> void:
 	Audio.play_music("game")
@@ -52,6 +53,7 @@ func _ready() -> void:
 	session.rosco_finished.connect(_on_rosco_finished)
 
 	_build_ui()
+	_build_scoreboard()
 	UIFX.setup_buttons(self)
 	_refresh()
 	UIFX.fade_in(root_box, 0.4)
@@ -123,20 +125,35 @@ func _build_ui() -> void:
 		timer_bar.add_theme_stylebox_override("fill", timer_fill)
 		timer_box.add_child(timer_bar)
 
-	# Área principal vertical con layout balanceado
-	var main_area := VBoxContainer.new()
-	main_area.add_theme_constant_override("separation", 10)
+	# Área principal horizontal: scoreboard izquierda + centro (rosco+pregunta+botones) + scoreboard derecha
+	var main_area := HBoxContainer.new()
+	main_area.add_theme_constant_override("separation", 20)
 	main_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root_box.add_child(main_area)
 
-	# Rosco circular - tamaño ajustado para encuadrar bien las letras
+	# === SCOREBOARD IZQUIERDA (equipos impares: 1, 3, ...) ===
+	var left_scoreboard := VBoxContainer.new()
+	left_scoreboard.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	left_scoreboard.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_scoreboard.add_theme_constant_override("separation", 10)
+	left_scoreboard.alignment = BoxContainer.ALIGNMENT_CENTER
+	main_area.add_child(left_scoreboard)
+
+	# === CENTRO: Rosco + Pregunta + Botones ===
+	var center_area := VBoxContainer.new()
+	center_area.add_theme_constant_override("separation", 12)
+	center_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main_area.add_child(center_area)
+
+	# Rosco circular
 	rosco_panel = PanelContainer.new()
 	rosco_panel.custom_minimum_size = Vector2(540, 540)
 	rosco_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	rosco_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color("#0D1B2A")
-	sb.border_color = PURPLE  # Se actualiza en _refresh()
+	sb.border_color = PURPLE
 	sb.set_border_width_all(4)
 	sb.set_corner_radius_all(20)
 	sb.content_margin_left = 40
@@ -144,7 +161,7 @@ func _build_ui() -> void:
 	sb.content_margin_top = 40
 	sb.content_margin_bottom = 40
 	rosco_panel.add_theme_stylebox_override("panel", sb)
-	main_area.add_child(rosco_panel)
+	center_area.add_child(rosco_panel)
 
 	rosco_container = Control.new()
 	rosco_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -154,7 +171,7 @@ func _build_ui() -> void:
 
 	_build_rosco_letters()
 
-	# Panel de pregunta - reducido 40% (era 180)
+	# Panel de pregunta
 	question_panel = PanelContainer.new()
 	question_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	question_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -169,19 +186,19 @@ func _build_ui() -> void:
 	qsb.content_margin_top = 20
 	qsb.content_margin_bottom = 20
 	question_panel.add_theme_stylebox_override("panel", qsb)
-	main_area.add_child(question_panel)
+	center_area.add_child(question_panel)
 
 	question_box = VBoxContainer.new()
 	question_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	question_box.add_theme_constant_override("separation", 10)
 	question_panel.add_child(question_box)
 
-	# 3 Botones juntos: Acerté / No acerté / Pasapalabra
+	# 3 Botones juntos: Acerté / No acerté / Pasapalabra (SIEMPRE VISIBLES)
 	var btn_row := HBoxContainer.new()
 	btn_row.add_theme_constant_override("separation", 10)
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	btn_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	main_area.add_child(btn_row)
+	center_area.add_child(btn_row)
 
 	var correct_btn := Button.new()
 	correct_btn.text = "✓  Acerté"
@@ -221,18 +238,19 @@ func _build_ui() -> void:
 	current_player_label.add_theme_color_override("font_outline_color", PURPLE_DARK)
 	current_player_label.add_theme_constant_override("outline_size", 4)
 	current_player_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	main_area.add_child(current_player_label)
+	center_area.add_child(current_player_label)
 
-	# Espaciador flexible para empujar scoreboard al fondo
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main_area.add_child(spacer)
+	# === SCOREBOARD DERECHA (equipos pares: 2, 4, ...) ===
+	var right_scoreboard := VBoxContainer.new()
+	right_scoreboard.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	right_scoreboard.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right_scoreboard.add_theme_constant_override("separation", 10)
+	right_scoreboard.alignment = BoxContainer.ALIGNMENT_CENTER
+	main_area.add_child(right_scoreboard)
 
-	# Marcador de jugadores (abajo) - altura fija visible
-	var scoreboard_box := VBoxContainer.new()
-	scoreboard_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	main_area.add_child(scoreboard_box)
-	_build_scoreboard_in(scoreboard_box)
+	# Guardar referencias para _build_scoreboard_in
+	left_scoreboard_container = left_scoreboard
+	right_scoreboard_container = right_scoreboard
 
 func _build_rosco_letters() -> void:
 	letter_buttons.clear()
@@ -280,36 +298,35 @@ func _position_rosco_letters() -> void:
 		b.rotation = 0.0
 
 func _build_scoreboard() -> void:
-	_build_scoreboard_in(root_box)
+	# Build scoreboard into left and right containers
+	_build_scoreboard_in(left_scoreboard_container, right_scoreboard_container)
 
-func _build_scoreboard_in(parent: Control) -> void:
-	score_bar = HBoxContainer.new()
-	score_bar.add_theme_constant_override("separation", 12)
-	score_bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	score_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	parent.add_child(score_bar)
-
+func _build_scoreboard_in(left_parent: Control, right_parent: Control) -> void:
 	for t in session.team_count():
-		var panel := PanelContainer.new()
-		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var psb := StyleBoxFlat.new()
+		# Alternar: equipos impares (índice 0, 2...) a la izquierda, pares (1, 3...) a la derecha
+		var parent: Control = left_parent if (t % 2 == 0) else right_parent
+
+		var panel: PanelContainer = PanelContainer.new()
+		panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		panel.custom_minimum_size = Vector2(180, 0)
+		var psb: StyleBoxFlat = StyleBoxFlat.new()
 		psb.bg_color = COLOR_PANEL
 		psb.border_color = GameSession.TEAM_COLORS[t % GameSession.TEAM_COLORS.size()]
 		psb.set_border_width_all(3)
 		psb.set_corner_radius_all(12)
-		psb.content_margin_left = 16
-		psb.content_margin_right = 16
-		psb.content_margin_top = 8
-		psb.content_margin_bottom = 8
+		psb.content_margin_left = 20
+		psb.content_margin_right = 20
+		psb.content_margin_top = 16
+		psb.content_margin_bottom = 16
 		panel.add_theme_stylebox_override("panel", psb)
 
-		var label := Label.new()
+		var label: Label = Label.new()
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.add_theme_font_size_override("font_size", 32)
 		label.add_theme_color_override("font_color", Color.WHITE)
 		panel.add_child(label)
 
-		score_bar.add_child(panel)
+		parent.add_child(panel)
 		score_panels.append(panel)
 		score_labels.append(label)
 		shown_scores.append(0)
@@ -410,7 +427,7 @@ func _update_question_panel() -> void:
 
 	var clue: Dictionary = session.get_current_clue()
 	if clue.is_empty() or clue["status"] != "pending":
-		var waiting := Label.new()
+		var waiting: Label = Label.new()
 		waiting.text = "Esperando turno..."
 		waiting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		waiting.add_theme_font_size_override("font_size", 36)
@@ -424,7 +441,7 @@ func _update_question_panel() -> void:
 
 	# Letra actual (si está activado)
 	if PasapalabraConfig.show_letter_hint:
-		var letter_label := Label.new()
+		var letter_label: Label = Label.new()
 		letter_label.text = "Letra:  %s" % str(clue["letter"])
 		letter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		letter_label.add_theme_font_size_override("font_size", 48)
@@ -434,7 +451,7 @@ func _update_question_panel() -> void:
 		question_box.add_child(letter_label)
 
 	# Pregunta
-	var question_label := Label.new()
+	var question_label: Label = Label.new()
 	question_label.text = str(q.get("question", ""))
 	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	question_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -443,7 +460,7 @@ func _update_question_panel() -> void:
 	question_box.add_child(question_label)
 
 	# Respuesta correcta (se muestra tras responder)
-	var answer_label := Label.new()
+	var answer_label: Label = Label.new()
 	answer_label.text = "Respuesta: %s" % str(clue["correct_text"])
 	answer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	answer_label.add_theme_font_size_override("font_size", 28)
@@ -453,7 +470,7 @@ func _update_question_panel() -> void:
 	question_box.add_child(answer_label)
 
 	# Instrucción
-	var hint := Label.new()
+	var hint: Label = Label.new()
 	hint.text = "Responde mentalmente  ·  1=Acerté  2=Fallé  ·  Espacio=Pasapalabra"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override("font_size", 20)
@@ -566,13 +583,7 @@ func _on_answer_judged(is_correct: bool) -> void:
 	var answer_label: Label = question_box.find_child("answer_label") as Label
 	if answer_label:
 		answer_label.visible = true
-	# Ocultar botones de juzgar tras responder
-	if correct_button:
-		correct_button.visible = false
-	if wrong_button:
-		wrong_button.visible = false
-	if pass_button:
-		pass_button.visible = false
+	# NO ocultar botones - _refresh() los gestiona según el estado del juego
 
 func _on_pass_pressed() -> void:
 	if session.finished:
@@ -601,12 +612,12 @@ func _show_results() -> void:
 	var ranking: Array = []
 	for t in session.team_count():
 		ranking.append({"team": t, "name": session.team_name(t), "score": int(session.scores[t])})
-	ranking.sort_custom(func(a, b): return int(a["score"]) > int(b["score"]))
+	ranking.sort_custom(func(a: Dictionary, b: Dictionary): return int(a["score"]) > int(b["score"]))
 
 	for i in ranking.size():
 		var e: Dictionary = ranking[i]
 		var color: Color = GameSession.TEAM_COLORS[e["team"] % GameSession.TEAM_COLORS.size()].lightened(0.25)
-		var font_size := 56 if i == 0 else 42
+		var font_size: int = 56 if i == 0 else 42
 		rows.append(_big_label("%d.  %s  —  %d aciertos" % [i + 1, str(e["name"]), e["score"]], font_size, color))
 
 	if ranking.size() > 0 and int(ranking[0]["score"]) == int(ranking[ranking.size() - 1]["score"]):
@@ -614,7 +625,7 @@ func _show_results() -> void:
 	elif ranking.size() > 0:
 		rows.append(_big_label("¡Ganó %s!" % str(ranking[0]["name"]), 56, Color("#42A5F5")))
 
-	var back_btn := Button.new()
+	var back_btn: Button = Button.new()
 	back_btn.text = "Volver al menú"
 	back_btn.custom_minimum_size = Vector2(300, 70)
 	back_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -646,7 +657,7 @@ func _process(delta: float) -> void:
 		_update_timer()
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
+	var key: InputEventKey = event as InputEventKey
 	if key == null or not key.pressed or key.echo:
 		return
 
@@ -670,20 +681,20 @@ func _open_exit_overlay() -> void:
 	add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	var dim := ColorRect.new()
+	var dim: ColorRect = ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.7)
 	overlay.add_child(dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	var center := CenterContainer.new()
+	var center: CenterContainer = CenterContainer.new()
 	overlay.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	var box := VBoxContainer.new()
+	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 16)
 	center.add_child(box)
 
-	var sb := StyleBoxFlat.new()
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	sb.bg_color = Color("#1B2A38")
 	sb.border_color = PURPLE
 	sb.set_border_width_all(4)
@@ -694,17 +705,17 @@ func _open_exit_overlay() -> void:
 	sb.content_margin_bottom = 30
 	box.add_theme_stylebox_override("panel", sb)
 
-	var label := Label.new()
+	var label: Label = Label.new()
 	label.text = "¿Salir de la partida?"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 36)
 	box.add_child(label)
 
-	var btn_row := HBoxContainer.new()
+	var btn_row: HBoxContainer = HBoxContainer.new()
 	btn_row.add_theme_constant_override("separation", 16)
 	box.add_child(btn_row)
 
-	var yes := Button.new()
+	var yes: Button = Button.new()
 	yes.text = "Sí, salir"
 	yes.custom_minimum_size = Vector2(200, 60)
 	yes.pressed.connect(_confirm_exit)
@@ -712,7 +723,7 @@ func _open_exit_overlay() -> void:
 	UIFX.paint_button(yes, COLOR_BAD)
 	btn_row.add_child(yes)
 
-	var no := Button.new()
+	var no: Button = Button.new()
 	no.text = "No, seguir"
 	no.custom_minimum_size = Vector2(200, 60)
 	no.pressed.connect(_close_overlay)

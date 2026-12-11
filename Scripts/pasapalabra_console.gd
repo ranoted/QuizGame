@@ -25,7 +25,7 @@ var public_window: Window
 var root_box: VBoxContainer
 var rosco_grid: GridContainer
 var rosco_panel: PanelContainer
-var letter_buttons: Array[Button] = []
+var letter_buttons: Array = []
 var clue_panel: PanelContainer
 var clue_box: VBoxContainer
 var score_box: VBoxContainer
@@ -69,20 +69,20 @@ func _exit_tree() -> void:
 		get_viewport().gui_embed_subwindows = true
 
 func _show_error() -> void:
-	var center := CenterContainer.new()
+	var center: CenterContainer = CenterContainer.new()
 	add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var box := VBoxContainer.new()
+	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 24)
 	center.add_child(box)
 
-	var label := Label.new()
+	var label: Label = Label.new()
 	label.text = "No hay suficientes preguntas de Pasapalabra.\nSe necesitan 27 (una por letra A-Z + Ñ)."
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 36)
 	box.add_child(label)
 
-	var back := Button.new()
+	var back: Button = Button.new()
 	back.text = "Volver"
 	back.custom_minimum_size = Vector2(260, 70)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -91,7 +91,7 @@ func _show_error() -> void:
 	UIFX.setup_buttons(self)
 
 func _build_ui() -> void:
-	var margin := MarginContainer.new()
+	var margin: MarginContainer = MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 30)
 	margin.add_theme_constant_override("margin_right", 30)
 	margin.add_theme_constant_override("margin_top", 20)
@@ -104,12 +104,12 @@ func _build_ui() -> void:
 	margin.add_child(root_box)
 
 	# Cabecera
-	var header := HBoxContainer.new()
+	var header: HBoxContainer = HBoxContainer.new()
 	header.add_theme_constant_override("separation", 16)
 	root_box.add_child(header)
 
 	# Botón volver al menú
-	var back_btn := Button.new()
+	var back_btn: Button = Button.new()
 	back_btn.text = "← Menú"
 	back_btn.custom_minimum_size = Vector2(140, 50)
 	back_btn.add_theme_font_size_override("font_size", 22)
@@ -118,7 +118,7 @@ func _build_ui() -> void:
 	UIFX.setup_button(back_btn)
 	header.add_child(back_btn)
 
-	var title := Label.new()
+	var title: Label = Label.new()
 	title.text = "PASAPALABRA — CONSOLA"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 36)
@@ -130,7 +130,7 @@ func _build_ui() -> void:
 
 	# Temporizador
 	if PasapalabraConfig.time_per_rosco > 0:
-		var timer_box := VBoxContainer.new()
+		var timer_box: VBoxContainer = VBoxContainer.new()
 		timer_box.custom_minimum_size = Vector2(180, 0)
 		timer_box.alignment = BoxContainer.ALIGNMENT_CENTER
 		header.add_child(timer_box)
@@ -147,7 +147,7 @@ func _build_ui() -> void:
 		timer_bar.max_value = PasapalabraConfig.time_per_rosco
 		timer_bar.value = PasapalabraConfig.time_per_rosco
 		timer_bar.show_percentage = false
-		var bar_bg := StyleBoxFlat.new()
+		var bar_bg: StyleBoxFlat = StyleBoxFlat.new()
 		bar_bg.bg_color = Color("#2A3B4A")
 		bar_bg.set_corner_radius_all(8)
 		timer_fill = StyleBoxFlat.new()
@@ -158,7 +158,7 @@ func _build_ui() -> void:
 		timer_box.add_child(timer_bar)
 
 	# Área principal: rosco a la izquierda, panel de pista a la derecha
-	var main_area := HBoxContainer.new()
+	var main_area: HBoxContainer = HBoxContainer.new()
 	main_area.add_theme_constant_override("separation", 20)
 	main_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root_box.add_child(main_area)
@@ -168,7 +168,7 @@ func _build_ui() -> void:
 	rosco_panel.custom_minimum_size = Vector2(480, 480)
 	rosco_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	rosco_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var sb := StyleBoxFlat.new()
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	sb.bg_color = Color("#0D1B2A")
 	sb.border_color = PURPLE  # Se actualiza en _refresh()
 	sb.set_border_width_all(4)
@@ -192,7 +192,7 @@ func _build_ui() -> void:
 	clue_panel = PanelContainer.new()
 	clue_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	clue_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var csb := StyleBoxFlat.new()
+	var csb: StyleBoxFlat = StyleBoxFlat.new()
 	csb.bg_color = PANEL_BLUE
 	csb.border_color = GOLD
 	csb.set_border_width_all(4)
@@ -220,7 +220,7 @@ func _build_ui() -> void:
 	root_box.add_child(current_player_label)
 
 	# Controles del presentador
-	var controls := HBoxContainer.new()
+	var controls: HBoxContainer = HBoxContainer.new()
 	controls.add_theme_constant_override("separation", 16)
 	controls.alignment = BoxContainer.ALIGNMENT_CENTER
 	root_box.add_child(controls)
@@ -234,7 +234,7 @@ func _build_ui() -> void:
 	UIFX.setup_button(pass_button)
 	controls.add_child(pass_button)
 
-	var reveal_btn := Button.new()
+	var reveal_btn: Button = Button.new()
 	reveal_btn.text = "Mostrar respuesta (R)"
 	reveal_btn.custom_minimum_size = Vector2(240, 56)
 	reveal_btn.add_theme_font_size_override("font_size", 24)
@@ -243,7 +243,7 @@ func _build_ui() -> void:
 	UIFX.setup_button(reveal_btn)
 	controls.add_child(reveal_btn)
 
-	var next_btn := Button.new()
+	var next_btn: Button = Button.new()
 	next_btn.text = "Siguiente (Enter)"
 	next_btn.custom_minimum_size = Vector2(220, 56)
 	next_btn.add_theme_font_size_override("font_size", 24)
@@ -266,7 +266,7 @@ func _build_rosco_letters() -> void:
 	var rosco: Array = session.get_current_rosco()
 	for i in rosco.size():
 		var r: Dictionary = rosco[i]
-		var b := Button.new()
+		var b: Button = Button.new()
 		b.custom_minimum_size = Vector2(60, 60)
 		b.add_theme_font_size_override("font_size", 26)
 		b.add_theme_color_override("font_color", Color.WHITE)
@@ -283,7 +283,7 @@ func _build_scoreboard() -> void:
 	score_box.add_theme_constant_override("separation", 8)
 	root_box.add_child(score_box)
 
-	var title := Label.new()
+	var title: Label = Label.new()
 	title.text = "MARCADOR"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 24)
@@ -291,23 +291,23 @@ func _build_scoreboard() -> void:
 	score_box.add_child(title)
 
 	for t in session.team_count():
-		var row := HBoxContainer.new()
+		var row: HBoxContainer = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
 		score_box.add_child(row)
 
 		var color: Color = GameSession.TEAM_COLORS[t % GameSession.TEAM_COLORS.size()]
-		var dot := ColorRect.new()
+		var dot: ColorRect = ColorRect.new()
 		dot.color = color
 		dot.custom_minimum_size = Vector2(16, 16)
 		row.add_child(dot)
 
-		var name := Label.new()
+		var name: Label = Label.new()
 		name.text = session.team_name(t)
 		name.add_theme_font_size_override("font_size", 22)
 		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(name)
 
-		var score := Label.new()
+		var score: Label = Label.new()
 		score.text = "0"
 		score.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		score.custom_minimum_size = Vector2(80, 0)
@@ -344,7 +344,7 @@ func _update_rosco_border() -> void:
 	var team_idx: int = session.current_player
 	if team_idx >= 0 and team_idx < session.team_count():
 		var team_color: Color = GameSession.TEAM_COLORS[team_idx % GameSession.TEAM_COLORS.size()]
-		var sb := StyleBoxFlat.new()
+		var sb: StyleBoxFlat = StyleBoxFlat.new()
 		sb.bg_color = Color("#0D1B2A")
 		sb.border_color = team_color
 		sb.set_border_width_all(6)
@@ -396,7 +396,7 @@ func _build_clue_panel() -> void:
 
 	var clue: Dictionary = session.get_current_clue()
 	if clue.is_empty() or clue["status"] != "pending":
-		var waiting := Label.new()
+		var waiting: Label = Label.new()
 		waiting.text = "Sin pregunta activa"
 		waiting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		waiting.add_theme_font_size_override("font_size", 36)
@@ -409,7 +409,7 @@ func _build_clue_panel() -> void:
 		return
 
 	# Letra
-	var letter_label := Label.new()
+	var letter_label: Label = Label.new()
 	letter_label.text = "Letra:  %s" % str(clue["letter"])
 	letter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	letter_label.add_theme_font_size_override("font_size", 48)
@@ -419,7 +419,7 @@ func _build_clue_panel() -> void:
 	clue_box.add_child(letter_label)
 
 	# Pregunta
-	var question_label := Label.new()
+	var question_label: Label = Label.new()
 	question_label.text = str(q.get("question", ""))
 	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	question_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -428,17 +428,17 @@ func _build_clue_panel() -> void:
 	clue_box.add_child(question_label)
 
 	# Respuesta correcta (visible para el presentador)
-	var correct_text := str(clue["correct_text"])
-	var answer := Label.new()
+	var correct_text: String = str(clue["correct_text"])
+	var answer: Label = Label.new()
 	answer.text = "✓ Respuesta correcta: %s" % correct_text
 	answer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	answer.add_theme_font_size_override("font_size", 28)
 	answer.add_theme_color_override("font_color", COLOR_TEXT_OK)
 	clue_box.add_child(answer)
 
-	var explanation := str(q.get("explanation", ""))
+	var explanation: String = str(q.get("explanation", ""))
 	if explanation != "":
-		var expl := Label.new()
+		var expl: Label = Label.new()
 		expl.text = explanation
 		expl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		expl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -447,12 +447,12 @@ func _build_clue_panel() -> void:
 		clue_box.add_child(expl)
 
 	# Botones de juzgar para el presentador
-	var btn_row := HBoxContainer.new()
+	var btn_row: HBoxContainer = HBoxContainer.new()
 	btn_row.add_theme_constant_override("separation", 20)
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	clue_box.add_child(btn_row)
 
-	var correct_btn := Button.new()
+	var correct_btn: Button = Button.new()
 	correct_btn.text = "✓  Acertó"
 	correct_btn.custom_minimum_size = Vector2(200, 60)
 	correct_btn.add_theme_font_size_override("font_size", 28)
@@ -461,7 +461,7 @@ func _build_clue_panel() -> void:
 	UIFX.setup_button(correct_btn)
 	btn_row.add_child(correct_btn)
 
-	var wrong_btn := Button.new()
+	var wrong_btn: Button = Button.new()
 	wrong_btn.text = "✗  Falló"
 	wrong_btn.custom_minimum_size = Vector2(200, 60)
 	wrong_btn.add_theme_font_size_override("font_size", 28)
@@ -472,7 +472,7 @@ func _build_clue_panel() -> void:
 
 	# Pasapalabra button for host
 	if PasapalabraConfig.allow_pass:
-		var pass_host_btn := Button.new()
+		var pass_host_btn: Button = Button.new()
 		pass_host_btn.text = "Pasapalabra"
 		pass_host_btn.custom_minimum_size = Vector2(200, 60)
 		pass_host_btn.add_theme_font_size_override("font_size", 28)
@@ -483,13 +483,13 @@ func _build_clue_panel() -> void:
 
 func _update_scoreboard() -> void:
 	for t in session.team_count():
-		var row := score_box.get_child(t + 1) as HBoxContainer
-		var score_label := row.get_child(2) as Label
-		var new_score := int(session.scores[t])
+		var row: HBoxContainer = score_box.get_child(t + 1) as HBoxContainer
+		var score_label: Label = row.get_child(2) as Label
+		var new_score: int = int(session.scores[t])
 		var name: String = session.team_name(t)
 		var finished: bool = session.is_team_finished(t)
 
-		var progress_text := ""
+		var progress_text: String = ""
 		if finished:
 			progress_text = "  ✓"
 
@@ -521,7 +521,7 @@ func _update_timer() -> void:
 	else:
 		timer_bar.value = timer_bar.max_value
 
-	var sec := int(ceil(session.get_time_left()))
+	var sec: int = int(ceil(session.get_time_left()))
 	if sec != last_tick_sec:
 		last_tick_sec = sec
 		if sec >= 1 and sec <= 5:
@@ -537,8 +537,8 @@ func _update_controls() -> void:
 	pass_button.disabled = clue.is_empty() or clue["status"] != "pending"
 
 func _format_time(seconds: float) -> String:
-	var s := int(ceil(seconds))
-	var m := s / 60
+	var s: int = int(ceil(seconds))
+	var m: int = s / 60
 	s = s % 60
 	return "%d:%02d" % [m, s]
 
@@ -592,12 +592,12 @@ func _show_results() -> void:
 	var ranking: Array = []
 	for t in session.team_count():
 		ranking.append({"team": t, "name": session.team_name(t), "score": int(session.scores[t])})
-	ranking.sort_custom(func(a, b): return int(a["score"]) > int(b["score"]))
+	ranking.sort_custom(func(a: Dictionary, b: Dictionary): return int(a["score"]) > int(b["score"]))
 
 	for i in ranking.size():
 		var e: Dictionary = ranking[i]
 		var color: Color = GameSession.TEAM_COLORS[e["team"] % GameSession.TEAM_COLORS.size()].lightened(0.25)
-		var font_size := 48 if i == 0 else 36
+		var font_size: int = 48 if i == 0 else 36
 		rows.append(_big_label("%d.  %s  —  %d" % [i + 1, str(e["name"]), e["score"]], font_size, color))
 
 	if ranking.size() > 0 and int(ranking[0]["score"]) == int(ranking[ranking.size() - 1]["score"]):
@@ -606,7 +606,7 @@ func _show_results() -> void:
 		rows.append(_big_label("¡Ganó %s!" % str(ranking[0]["name"]), 48, Color("#42A5F5")))
 
 	# Botón volver al menú
-	var back_btn := Button.new()
+	var back_btn: Button = Button.new()
 	back_btn.text = "Volver al menú"
 	back_btn.custom_minimum_size = Vector2(300, 70)
 	back_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -643,7 +643,7 @@ func _show_toast(text: String) -> void:
 	toast_label.text = text
 	toast_label.visible = true
 	toast_label.modulate.a = 1.0
-	var t := toast_label.create_tween()
+	var t: Tween = toast_label.create_tween()
 	t.tween_property(toast_label, "modulate:a", 0.0, 1.5)
 	t.tween_callback(toast_label.hide)
 
@@ -652,12 +652,12 @@ func _show_toast(text: String) -> void:
 func _open_public_window() -> void:
 	get_viewport().gui_embed_subwindows = false
 
-	var scene := load(PUBLIC_VIEW_PATH) as PackedScene
+	var scene: PackedScene = load(PUBLIC_VIEW_PATH) as PackedScene
 	if scene == null:
 		push_error("No se encontró " + PUBLIC_VIEW_PATH)
 		return
 
-	var view := scene.instantiate()
+	var view: Control = scene.instantiate()
 	view.session = session
 
 	public_window = Window.new()
@@ -674,9 +674,9 @@ func _open_public_window() -> void:
 	_place_public_window()
 
 func _place_public_window() -> void:
-	var screens := DisplayServer.get_screen_count()
+	var screens: int = DisplayServer.get_screen_count()
 	if screens > 1:
-		var main_screen := DisplayServer.window_get_current_screen()
+		var main_screen: int = DisplayServer.window_get_current_screen()
 		public_window.current_screen = (main_screen + 1) % screens
 		public_window.mode = Window.MODE_FULLSCREEN
 	else:
@@ -694,7 +694,7 @@ func _process(delta: float) -> void:
 		session.tick(delta)
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
+	var key: InputEventKey = event as InputEventKey
 	if key == null or not key.pressed or key.echo:
 		return
 
