@@ -27,6 +27,11 @@ var right_scoreboard: VBoxContainer
 var current_player_label: Label
 var _last_finished: bool = false
 
+var score_panels: Array = []
+var score_labels: Array = []
+var shown_scores: Array = []
+var last_tick_sec: int = -1
+
 # Colores de equipos (igual que GameSession)
 const TEAM_COLORS: Array[Color] = [
 	Color("#2196F3"),  # Azul
