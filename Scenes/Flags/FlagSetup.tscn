@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://ccu4rolohilkh"]
+
+[ext_resource type="Script" uid="uid://dxbxakbsa7rul" path="res://Scripts/FlagSetup.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://dlheccftupdqp" path="res://Themes/main_theme.tres" id="2_theme"]
+
+[node name="FlagSetup" type="Control" unique_id=279722411]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=625660591]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0941176, 0.12549, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1952802598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer" unique_id=863021344]
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Content" unique_id=1443807968]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Adivina la Bandera"
+horizontal_alignment = 1
+
+[node name="MainRow" type="HBoxContainer" parent="CenterContainer/Content" unique_id=115135050]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LeftColumn" type="VBoxContainer" parent="CenterContainer/Content/MainRow" unique_id=885604551]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="TopicsPanel" type="PanelContainer" parent="CenterContainer/Content/MainRow/LeftColumn" unique_id=125864924]
+layout_mode = 2
+
+[node name="TopicsBox" type="VBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel" unique_id=67260972]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopicsHeader" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox" unique_id=848577570]
+layout_mode = 2
+
+[node name="TopicsTitle" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox/TopicsHeader" unique_id=1527686849]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Temas (vacío = todos)"
+vertical_alignment = 1
+
+[node name="TopicsScroll" type="ScrollContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox" unique_id=1236937811]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="TopicsGrid" type="GridContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox/TopicsScroll" unique_id=935369193]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="TopicsFooter" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox" unique_id=1392241988]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SelectAllButton" type="Button" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox/TopicsFooter" unique_id=1392241989]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Seleccionar todo"
+
+[node name="SelectNoneButton" type="Button" parent="CenterContainer/Content/MainRow/LeftColumn/TopicsPanel/TopicsBox/TopicsFooter" unique_id=707671497]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Deseleccionar todo"
+
+[node name="OptionsPanel" type="PanelContainer" parent="CenterContainer/Content/MainRow/LeftColumn" unique_id=14750047]
+layout_mode = 2
+
+[node name="OptionsGrid" type="GridContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel" unique_id=773284873]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="QuestionsLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1434751743]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Preguntas por partida"
+vertical_alignment = 1
+
+[node name="QuestionsRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1373883782]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TimeLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1826222462]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Tiempo por pregunta"
+vertical_alignment = 1
+
+[node name="TimeRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=82651132]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PointsCorrectLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1151499896]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Puntos por acierto"
+vertical_alignment = 1
+
+[node name="PointsCorrectRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1220203602]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PointsIncorrectLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=907320933]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Puntos por fallo"
+vertical_alignment = 1
+
+[node name="PointsIncorrectRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1599323481]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RandomizeLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1961244704]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Orden aleatorio"
+vertical_alignment = 1
+
+[node name="RandomizeRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=619588421]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SkipLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=421011313]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Permitir saltar"
+vertical_alignment = 1
+
+[node name="SkipRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1308857184]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ShowAnswerLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=567976092]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Mostrar respuesta tras fallo"
+vertical_alignment = 1
+
+[node name="ShowAnswerRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=2034982212]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PassToNextTeamLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=613669264]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Pasar al siguiente equipo"
+vertical_alignment = 1
+
+[node name="PassToNextTeamRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=354673211]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PresenterLabel" type="Label" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=258708487]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Presentación"
+vertical_alignment = 1
+
+[node name="PresenterRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/LeftColumn/OptionsPanel/OptionsGrid" unique_id=1546867026]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TeamPanel" type="PanelContainer" parent="CenterContainer/Content/MainRow" unique_id=1605901777]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="TeamBox" type="VBoxContainer" parent="CenterContainer/Content/MainRow/TeamPanel" unique_id=1037662517]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TeamTitle" type="Label" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox" unique_id=269691592]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Equipos"
+
+[node name="TeamCountLabel" type="Label" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox" unique_id=2056264753]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Cantidad de equipos"
+
+[node name="TeamCountRow" type="HBoxContainer" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox" unique_id=201517231]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NamesLabel" type="Label" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox" unique_id=450974095]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Nombres (opcional)"
+
+[node name="NamesBox" type="VBoxContainer" parent="CenterContainer/Content/MainRow/TeamPanel/TeamBox" unique_id=1480466822]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SummaryLabel" type="Label" parent="CenterContainer/Content" unique_id=451484249]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Elige al menos 1 tema."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Content" unique_id=2100121665]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="CenterContainer/Content/Buttons" unique_id=276474940]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "← Atrás"
+
+[node name="StartButton" type="Button" parent="CenterContainer/Content/Buttons" unique_id=1715638784]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Comenzar partida"

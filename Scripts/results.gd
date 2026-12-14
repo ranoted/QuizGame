@@ -21,10 +21,14 @@ func _ready() -> void:
 	move_child(get_child(get_child_count() - 1), 1)
 	Audio.play_music("menu")
 
-	if GameSession.team_mode and GameSession.team_scores.size() >= 2:
-		_show_team_results()
+	# Detectar modo banderas si GameSession no tiene datos
+	var is_flag_game := GameSession.total_questions == 0 and FlagConfig.total_questions > 0
+	var team_mode_active := (GameSession.team_mode and GameSession.team_scores.size() >= 2) or (is_flag_game and FlagConfig.team_mode and FlagConfig.team_scores.size() >= 2)
+
+	if team_mode_active:
+		_show_team_results(is_flag_game)
 	else:
-		_show_single_results()
+		_show_single_results(is_flag_game)
 
 	play_again_button.pressed.connect(_go_to.bind(GAME_SCENE))
 	setup_button.pressed.connect(_go_to.bind(SETUP_SCENE))
@@ -60,18 +64,26 @@ func _animate_entrance() -> void:
 		UIFX.confetti(self)
 
 
-func _show_single_results() -> void:
+func _show_single_results(is_flag_game: bool) -> void:
 	teams_box.visible = false
 
 	var total: int = GameSession.total_questions
 	var correct: int = GameSession.correct_answers
+	var best_streak: int = GameSession.best_streak
+	var points: int = GameSession.points
+	if is_flag_game:
+		total = FlagConfig.total_questions
+		correct = FlagConfig.correct_answers
+		best_streak = FlagConfig.best_streak
+		points = FlagConfig.points
+
 	var percent: int = 0
 	if total > 0:
 		percent = roundi(float(correct) / float(total) * 100.0)
 
 	score_label.text = "%d / %d" % [correct, total]
 	percent_label.text = "%d %% de aciertos" % percent
-	streak_label.text = "Mejor racha: %d  ·  Puntos: %d" % [GameSession.best_streak, GameSession.points]
+	streak_label.text = "Mejor racha: %d  ·  Puntos: %d" % [best_streak, points]
 
 	if percent >= 90:
 		message_label.text = "¡Excelente trabajo!"
@@ -86,20 +98,22 @@ func _show_single_results() -> void:
 		Audio.play_sfx("victory")
 
 
-func _show_team_results() -> void:
+func _show_team_results(is_flag_game: bool) -> void:
 	score_label.visible = false
 	percent_label.visible = false
 	streak_label.visible = false
 	teams_box.visible = true
 
 	var scores: Array = GameSession.team_scores
+	if is_flag_game:
+		scores = FlagConfig.team_scores
 	var order: Array = range(scores.size())
 	order.sort_custom(func(a, b): return int(scores[a]) > int(scores[b]))
 
 	# Ranking: los equipos empatados comparten posición
 	var rank := 0
 	var last_score := -1
-	for pos in order.size():
+	for pos in range(order.size()):
 		var t: int = order[pos]
 		var s: int = int(scores[t])
 		if s != last_score:
@@ -111,15 +125,15 @@ func _show_team_results() -> void:
 		row.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		row.add_theme_font_size_override("font_size", 44 if rank == 1 else 36)
 		row.add_theme_color_override("font_color", color.lightened(0.25))
-		row.text = "%d.  %s  —  %d pts" % [rank, _team_name(t), s]
+		row.text = "%d.  %s  —  %d pts" % [rank, _team_name(t, is_flag_game), s]
 		teams_box.add_child(row)
 
 	# Ganador o empate
 	var best: int = int(scores[order[0]])
 	var winners: Array = []
-	for t in scores.size():
+	for t in range(scores.size()):
 		if int(scores[t]) == best:
-			winners.append(_team_name(t))
+			winners.append(_team_name(t, is_flag_game))
 
 	if winners.size() == 1:
 		message_label.text = "¡Ganó %s!" % winners[0]
@@ -136,9 +150,12 @@ func _join_names(names: Array) -> String:
 	return ", ".join(head) + " y " + str(names[names.size() - 1])
 
 
-func _team_name(t: int) -> String:
-	if t >= 0 and t < GameSession.team_names.size():
-		return str(GameSession.team_names[t])
+func _team_name(t: int, is_flag_game: bool = false) -> String:
+	var names: Array = GameSession.team_names
+	if is_flag_game:
+		names = FlagConfig.team_names
+	if t >= 0 and t < names.size():
+		return str(names[t])
 	return "Equipo %d" % (t + 1)
 
 

@@ -27,13 +27,7 @@ const GAMES := [
 		"title": "Adivina la bandera",
 		"desc": "¿De qué país es esta bandera?",
 		"color": "#43A047",
-		"scene": "",
-	},
-	{
-		"title": "Adivina el lugar",
-		"desc": "Descubre el lugar con las menos pistas posibles.",
-		"color": "#00897B",
-		"scene": "",
+		"scene": "res://Scenes/Flags/FlagSetup.tscn",
 	},
 ]
 
@@ -93,6 +87,8 @@ func _make_card(game: Dictionary) -> Button:
 	b.custom_minimum_size = Vector2(330, 380)
 	b.disabled = not available
 	UIFX.paint_button(b, color)
+	if not available:
+		UIFX.reset_button(b)
 
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -116,16 +112,6 @@ func _make_card(game: Dictionary) -> Button:
 	name_label.add_theme_font_size_override("font_size", 42)
 	name_label.add_theme_color_override("font_color", text_color)
 	box.add_child(name_label)
-
-	var desc_label := Label.new()
-	desc_label.text = str(game["desc"])
-	desc_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	desc_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc_label.add_theme_font_size_override("font_size", 24)
-	desc_label.add_theme_color_override("font_color", text_color)
-	desc_label.modulate.a = 0.9
-	box.add_child(desc_label)
 
 	if not available:
 		var soon := Label.new()

@@ -46,7 +46,27 @@ static func setup_button(b: Button, hover_sound: bool = false) -> void:
 		if hover_sound:
 			Audio.play_sfx("hover")
 	)
-	b.mouse_exited.connect(func(): _scale_to(b, Vector2.ONE, 0.12))
+	b.mouse_exited.connect(func():
+		if not is_instance_valid(b):
+			return
+		# Si el botón se deshabilitó mientras estaba en hover, forzar reset
+		if b.disabled:
+			b.scale = Vector2.ONE
+			b.rotation = 0.0
+			if b.has_meta("shine"):
+				var shine = b.get_meta("shine") as ColorRect
+				if is_instance_valid(shine):
+					if shine.has_meta("fx_tween"):
+						var st: Tween = shine.get_meta("fx_tween")
+						if st and st.is_valid():
+							st.kill()
+					shine.position = Vector2(-60.0, -b.size.y * 0.5)
+			# Forzar stylebox a "normal"
+			b.remove_theme_stylebox_override("hover")
+			b.remove_theme_stylebox_override("hover_pressed")
+			return
+		_scale_to(b, Vector2.ONE, 0.12)
+	)
 	b.button_down.connect(func(): _scale_to(b, PRESS_SCALE, 0.06))
 	b.button_up.connect(func(): _release(b))
 
@@ -174,6 +194,9 @@ static func _ensure_shine(b: Button) -> ColorRect:
 static func _release(b: Button) -> void:
 	if not is_instance_valid(b):
 		return
+	if b.disabled:
+		_scale_to(b, Vector2.ONE, 0.12)
+		return
 	if b.has_meta("fx_tween"):
 		var old: Tween = b.get_meta("fx_tween")
 		if old and old.is_valid():
@@ -183,6 +206,31 @@ static func _release(b: Button) -> void:
 	t.tween_property(b, "scale", Vector2(1.1, 1.1), 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(b, "scale", rest, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	b.set_meta("fx_tween", t)
+
+
+## Fuerza el reset visual de un botón (escala, tween, brillo, stylebox).
+## Útil al deshabilitar un botón que pudiera estar en hover.
+static func reset_button(b: Button) -> void:
+	if not is_instance_valid(b):
+		return
+	if b.has_meta("fx_tween"):
+		var old: Tween = b.get_meta("fx_tween")
+		if old and old.is_valid():
+			old.kill()
+	b.scale = Vector2.ONE
+	b.rotation = 0.0
+	# Forzar stylebox a "normal" (por si estaba en hover)
+	b.remove_theme_stylebox_override("hover")
+	b.remove_theme_stylebox_override("hover_pressed")
+	# Limpiar brillo si existe
+	if b.has_meta("shine"):
+		var shine = b.get_meta("shine") as ColorRect
+		if is_instance_valid(shine):
+			if shine.has_meta("fx_tween"):
+				var st: Tween = shine.get_meta("fx_tween")
+				if st and st.is_valid():
+					st.kill()
+			shine.position = Vector2(-60.0, -b.size.y * 0.5)
 
 
 # ---------- Entradas ----------
